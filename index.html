@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FluentCopy — 更快的 Windows 文件传输工具 | 拖放传输 · 停止回滚 · FastCopy 加速</title>
+<meta name="description" content="FluentCopy 是面向 Windows 10/11 x64 的文件传输工具（MIT，免费）：在资源管理器里照常拖放，浮窗看清进度与耗时，传错可停止并回滚，支持历史撤销，可选 FastCopy 引擎加速。">
+<meta name="keywords" content="FluentCopy,文件传输工具,Windows 文件复制,快速复制,FastCopy 加速,停止回滚,资源管理器拖放,文件夹移动,撤销">
+<meta name="theme-color" content="#0c111e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="LUMINA">
+<meta property="og:title" content="FluentCopy · 更快的传输">
+<meta property="og:description" content="在 Windows 资源管理器里照常拖放。看清传输进度，随时停止并回滚。">
+<meta property="og:url" content="https://luminayun.cn/fluentcopy/">
+<meta property="og:image" content="https://luminayun.cn/fluentcopy/product-share.jpg">
+<link rel="canonical" href="https://luminayun.cn/fluentcopy/">
+<link rel="icon" href="https://luminayun.cn/fluentcopy/product-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "FluentCopy",
+  "alternateName": ["FluentCopy 文件传输工具", "更快的传输"],
+  "url": "https://luminayun.cn/fluentcopy/",
+  "sameAs": ["https://github.com/cao123-2024/FluentCopy"],
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11 (x64)",
+  "softwareVersion": "1.0.1",
+  "image": "https://luminayun.cn/fluentcopy/product-share.jpg",
+  "screenshot": "https://luminayun.cn/fluentcopy/product-share.jpg",
+  "downloadUrl": "https://github.com/cao123-2024/FluentCopy/releases/download/v1.0.1/FluentCopy-1.0.1-setup-x64.exe",
+  "softwareHelp": "https://github.com/cao123-2024/FluentCopy",
+  "license": "https://opensource.org/license/mit",
+  "offers": { "@type": "Offer", "price": 0, "priceCurrency": "CNY" },
+  "publisher": { "@type": "Organization", "name": "LuminaYun", "url": "https://luminayun.cn/" }
+}
+</script>
+<style>
+  :root { color-scheme: dark; --bg:#0c111e; --panel:#131a2b; --line:#22304d; --text:#e8eefc; --muted:#9fb0cf; --accent:#4da3ff; --accent-2:#7cc4ff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font: 16px/1.7 "Segoe UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif; }
+  a { color: var(--accent-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  header.site { display: flex; align-items: center; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  header.site img { width: 36px; height: 36px; border-radius: 8px; }
+  header.site .brand { font-weight: 600; letter-spacing: .3px; }
+  header.site nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; flex-wrap: wrap; }
+  header.site nav a { color: var(--muted); }
+  header.site nav a:hover { color: var(--text); text-decoration: none; }
+  .hero { padding: 56px 0 32px; }
+  .badge { display: inline-block; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 13px; }
+  h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.15; margin: 18px 0 14px; letter-spacing: -.5px; }
+  h1 span { color: var(--accent); }
+  .lede { font-size: clamp(16px, 2.2vw, 20px); color: var(--muted); max-width: 720px; margin: 0 0 26px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; }
+  .btn.primary { background: var(--accent); color: #06101f; }
+  .btn.primary:hover { text-decoration: none; filter: brightness(1.08); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn.ghost:hover { border-color: var(--accent); text-decoration: none; }
+  .shot { margin: 34px 0 10px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); }
+  .shot img { display: block; width: 100%; height: auto; }
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 26px; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .dl { display: grid; gap: 10px; margin-top: 16px; }
+  .dl a { display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; color: var(--text); }
+  .dl a:hover { border-color: var(--accent); text-decoration: none; }
+  .dl a small { color: var(--muted); }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 10px 0 0; color: var(--muted); }
+  footer.site { padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; display: flex; gap: 14px; flex-wrap: wrap; }
+  footer.site a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <img src="https://luminayun.cn/fluentcopy/product-icon.png" alt="FluentCopy 图标">
+    <span class="brand">FluentCopy</span>
+    <nav>
+      <a href="#features">功能</a>
+      <a href="#download">下载</a>
+      <a href="#faq">常见问题</a>
+      <a href="https://github.com/cao123-2024/FluentCopy">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <span class="badge">Windows 10 / 11 x64 · MIT 许可证 · 免费</span>
+      <h1>更快的<span>传输</span>。</h1>
+      <p class="lede">FluentCopy 是面向 Windows 的文件传输工具：在资源管理器里照常拖放文件即可开始传输，浮窗看清进度与耗时；传错了可以停止并回滚，还能撤销之前的文件夹移动，本机装有 FastCopy 时可选它的引擎加速。</p>
+      <div class="cta">
+        <a class="btn primary" href="https://luminayun.cn/fluentcopy/#download">官网下载</a>
+        <a class="btn ghost" href="https://github.com/cao123-2024/FluentCopy/releases">GitHub Releases</a>
+        <a class="btn ghost" href="https://github.com/cao123-2024/FluentCopy">源码仓库</a>
+      </div>
+      <div class="shot">
+        <img src="https://luminayun.cn/fluentcopy/product-share.jpg" alt="FluentCopy 文件传输浮窗界面">
+      </div>
+    </div>
+
+    <section id="features">
+      <h2>每一步，都看得见</h2>
+      <p class="sub">从资源管理器拖进来，完成、回滚或撤销，都有清楚的结果。</p>
+      <div class="grid">
+        <div class="card"><h3>在资源管理器里照常拖放</h3><p>快捷键、右键菜单和拖放沿用你的习惯，文件从资源管理器直接开始传输。</p></div>
+        <div class="card"><h3>进度浮窗</h3><p>浮窗显示进度、耗时与文件类型；引擎提供逐项信息时，还能看到当前正在处理的文件。</p></div>
+        <div class="card"><h3>停止并回滚</h3><p>传输中途发现传错，可以停止并把已经写入的部分回滚掉，不留半截文件。</p></div>
+        <div class="card"><h3>历史撤销</h3><p>开启安全撤销记录后，同一批文件夹在 FluentCopy 里从 A 移到 B 再移到 C，可以从最新记录撤销回 A。</p></div>
+        <div class="card"><h3>FastCopy 加速</h3><p>本机装有 FastCopy 时可启用它的引擎加速。FastCopy 是独立第三方程序，需单独安装，不随 FluentCopy 分发。</p></div>
+        <div class="card"><h3>安装版与便携版</h3><p>安装版（EXE）适合日常使用，便携版（ZIP）解压即可运行；下载由 GitHub Releases 提供。</p></div>
+      </div>
+    </section>
+
+    <section id="download">
+      <h2>下载 FluentCopy 1.0.1</h2>
+      <p class="sub">Windows 10 / 11 x64 · 中文界面 · MIT 许可证 · 免费</p>
+      <div class="dl">
+        <a href="https://github.com/cao123-2024/FluentCopy/releases/download/v1.0.1/FluentCopy-1.0.1-setup-x64.exe"><span>安装版（EXE）</span><small>FluentCopy-1.0.1-setup-x64.exe</small></a>
+        <a href="https://github.com/cao123-2024/FluentCopy/releases/download/v1.0.1/FluentCopy-1.0.1-portable-x64.zip"><span>便携版（ZIP）</span><small>FluentCopy-1.0.1-portable-x64.zip</small></a>
+        <a href="https://github.com/cao123-2024/FluentCopy/releases"><span>全部版本与更新日志</span><small>GitHub Releases</small></a>
+        <a href="https://luminayun.cn/fluentcopy/"><span>官方网站</span><small>luminayun.cn/fluentcopy</small></a>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>常见问题</h2>
+      <details><summary>FluentCopy 是什么？</summary><p>一款 Windows 10 / 11 文件传输工具：在资源管理器里照常拖放，带进度浮窗、停止并回滚、历史撤销，并可选 FastCopy 引擎加速。详细说明见 <a href="https://github.com/cao123-2024/FluentCopy/blob/main/README.md">GitHub README</a>。</p></details>
+      <details><summary>和 FastCopy 是什么关系？</summary><p>FluentCopy 本身是独立工具，不需要安装 FastCopy 也能完整使用。只有当你本机已经装了 FastCopy 并想进一步加速传输时，才需要在设置里启用 FastCopy 引擎；FastCopy 为独立第三方程序，需单独安装，不随 FluentCopy 分发。</p></details>
+      <details><summary>支持哪些系统？收费吗？</summary><p>支持 Windows 10 / 11 x64，中文界面，MIT 许可证，免费使用。</p></details>
+      <details><summary>传错了文件怎么办？</summary><p>传输过程中可在浮窗里停止并回滚，已写入的部分会被清理；开启安全撤销记录后，还能在 FluentCopy 里按历史记录撤销之前的文件夹移动。</p></details>
+      <details><summary>在哪里下载最新版本？</summary><p>官网 <a href="https://luminayun.cn/fluentcopy/">luminayun.cn/fluentcopy</a> 或 <a href="https://github.com/cao123-2024/FluentCopy/releases">GitHub Releases</a>，后者提供安装版与便携版以及每个版本的 SHA256 校验文件。</p></details>
+    </section>
+  </main>
+
+  <footer class="site">
+    <span>© 2026 FluentCopy · MIT License</span>
+    <span><a href="https://luminayun.cn/fluentcopy/">官网</a></span>
+    <span><a href="https://github.com/cao123-2024/FluentCopy">GitHub 仓库</a></span>
+    <span><a href="https://github.com/cao123-2024/FluentCopy/releases">下载</a></span>
+  </footer>
+</div>
+</body>
+</html>
