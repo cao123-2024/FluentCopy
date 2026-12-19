@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>FluentCopy · 手测记录</title>
+<style>
+:root { color-scheme:light dark; --paper:#f6f8f7; --surface:white; --ink:#182826; --dim:#536460; --line:#d1ddd8; --accent:#076855; --tint:#e0f3ec; --warn:#ab3e19; }
+@media(prefers-color-scheme:dark) {
+  :root { --paper:#0f1717; --surface:#182422; --ink:#e5eeeb; --dim:#acbdb9; --line:#344743; --accent:#82e2c6; --tint:#1b3730; --warn:#ffad88; }
+}
+* {box-sizing:border-box}
+body {margin:0 auto;max-width:1050px;padding:28px clamp(16px,5vw,52px) 70px;background:var(--paper);color:var(--ink);font:15px/1.65 "Microsoft YaHei UI",system-ui,sans-serif}
+header,nav,.row,section {display:flex;align-items:center;flex-wrap:wrap;gap:9px 14px}
+header,section {justify-content:space-between}
+b,a,output {color:var(--accent)}
+a {text-underline-offset:4px}
+h1 {margin:24px 0 0;font-size:clamp(30px,5vw,44px);letter-spacing:-.04em}
+p {margin:6px 0 14px;color:var(--dim)}
+button,select,input,textarea {min-height:39px;border:1px solid var(--line);border-radius:9px;color:inherit;background:var(--surface);padding:6px 11px;font:inherit}
+textarea {display:block;width:100%;resize:vertical}
+button,select,summary {cursor:pointer}
+button:hover,[aria-pressed=true] {color:var(--accent);border-color:var(--accent);background:var(--tint)}
+:focus-visible {outline:3px solid var(--accent);outline-offset:2px}
+small,code {overflow-wrap:anywhere;color:var(--dim)}
+nav {position:sticky;top:0;padding:13px 0;z-index:1;background:var(--paper);border-bottom:1px solid var(--line)}
+nav input {flex:1;min-width:130px;width:180px}
+section {padding:12px 16px;background:var(--tint);border-radius:12px;font-variant-numeric:tabular-nums}
+article {display:grid;grid-template-columns:54px 1fr;gap:4px 12px;align-items:start;padding:20px 0;border-bottom:1px solid var(--line)}
+article>b {font:600 15px/2 ui-monospace,monospace}
+article>div {min-width:0}
+h2 {margin:0;font-size:18px}
+select {margin-left:7px}
+details {margin-top:10px} summary {color:var(--dim)}
+.bad {color:var(--warn)}
+[hidden]{display:none}
+@media(max-width:650px){nav{position:static}article{grid-template-columns:38px 1fr}section{justify-content:start}body{font-size:14px}}
+</style>
+</head>
+<body>
+<header><b>FluentCopy · <span id="version"></span></b><div class="row"><a href="MANUAL-ACCEPTANCE.md">完整步骤</a><a href="SHA256SUMS.txt">文件校验</a><a href="BUILD-PROVENANCE.json">构建来源</a></div></header>
+<h1>手测记录</h1>
+<small>构建　<code id="build"></code></small>
+<p>先确认当前运行的构建编号。只用可丢弃副本，未用的包保留待验。结果只留在当前窗口，退出前请导出，下次可导入继续填写。</p>
+<section><output id="totals"></output><div class="row"><button id="load">导入记录</button><input id="file" hidden type="file" accept=".json,application/json"><button id="save">导出记录</button></div></section>
+<p id="notice" role="status"></p>
+<nav aria-label="筛选场景">
+<button data-view="all" aria-pressed="true">全部</button>
+<button data-view="first" aria-pressed="false">优先核对</button>
+<button data-view="issues" aria-pressed="false">失败和阻塞</button>
+<input id="query" aria-label="搜索场景" type="search" placeholder="搜索编号或关键词">
+<small id="visible"></small>
+</nav>
+<main id="cases"></main>
+<noscript>此页需要浏览器脚本功能。也可以打开上方的完整步骤，手动填写文件。</noscript>
+<script type="application/json" id="data">__CHECKLIST_DATA__</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const data = JSON.parse(el("data").textContent);
+el("version").textContent = data.version;
+el("build").textContent = data.build;
+const priority = new Set(["E1","E2","E3","E4","E5","E6","F6","F7","F8","F11","F13","F14","F15","F16","F17","F18","A6","A7","A9","A10","A11","A12","A13"]);
+const states = ["待验","通过","失败","阻塞"];
+const add = (parent, tag, content = "") => {
+  const node = document.createElement(tag);
+  node.textContent = content;
+  parent.append(node);
+  return node;
+};
+let dirty = false, view = "all";
+const records = data.cases.map(({key,title,detail}) => {
+  const node = add(el("cases"), "article");
+  add(node,"b",key);
+  const body = add(node,"div");
+  add(body,"h2",title);
+  add(body,"p",detail);
+  const line = add(body,"div");
+  line.className = "row";
+  const controls = ["便携版","安装版"].map(label=>{
+    const control = add(add(line,"label",label),"select");
+    control.setAttribute("aria-label",key+" "+title+" "+label);
+    for (const state of states) add(control,"option",state);
+    return control;
+  });
+  const details = add(body,"details");
+  add(details,"summary","记录现象与证据");
+  const note = add(details,"textarea");
+  note.setAttribute("aria-label",key+" 备注");
+  note.rows = 2;
+  note.maxLength = 4000;
+  note.placeholder = "包型、时间、任务编号、复现步骤、实际现象或证据位置";
+  return {key,node,controls,note,details,search:(key+" "+title+" "+detail).toLowerCase()};
+});
+function render(){
+  let count = 0, noted = [0,0], issues = 0;
+  const q = el("query").value.trim().toLowerCase();
+  for (const r of records) {
+    let issue = false;
+    r.controls.forEach((c,i)=>{
+      if (c.selectedIndex > 0) noted[i]++;
+      if (c.selectedIndex >= 2) { issue=true; issues++; }
+      c.classList.toggle("bad", c.selectedIndex >= 2);
+    });
+    r.node.hidden = (view === "first" && !priority.has(r.key)) || (view === "issues" && !issue)
+      || !r.search.includes(q);
+    if (!r.node.hidden) count++;
+  }
+  el("totals").textContent = "已记录　便携版 "+noted[0]+"/"+records.length+"　安装版 "+noted[1]+"/"+records.length+"　异常 "+issues;
+  el("visible").textContent = count ? count+" 项" : "没有符合条件的记录";
+}
+for (const button of document.querySelectorAll("[data-view]")) button.onclick = ()=>{
+  view=button.dataset.view;
+  for (const other of document.querySelectorAll("[data-view]")) other.setAttribute("aria-pressed", String(button === other));
+  render();
+};
+el("query").oninput = render;
+el("cases").oninput = event=>{
+  dirty=true;
+  el("notice").textContent="有尚未导出的记录";
+  if (event.target.tagName === "SELECT") render();
+};
+window.addEventListener("beforeunload", event=>{
+  if (dirty) { event.preventDefault(); event.returnValue = true; }
+});
+el("save").onclick = ()=>{
+  const results = records.map(r=>({key:r.key,portable:r.controls[0].value,installer:r.controls[1].value,note:r.note.value}));
+  const payload={schema:1,build:data.build,version:data.version,exported:new Date().toISOString(),results};
+  const link = document.createElement("a");
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)], {type:"application/json"}));
+  link.download="FluentCopy-"+data.build.slice(0,8)+"-"+Date.now()+".json";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+  dirty=false;
+  el("notice").textContent="已请求下载。关闭窗口前请确认文件已保存。";
+};
+el("load").onclick=()=>el("file").click();
+el("file").onchange = async event=>{
+  const file=event.target.files[0];
+  event.target.value="";
+  if(!file) return;
+  try{
+    if(file.size>2000000) throw Error();
+    const incoming=JSON.parse(await file.text());
+    if(incoming.build!==data.build){
+      el("notice").textContent="构建编号不符，未导入。请打开原构建随附的验收页。";
+      return;
+    }
+    if(incoming.schema!==1 || !Array.isArray(incoming.results) || incoming.results.length!==records.length) throw Error();
+    const map=new Map(incoming.results.map(row=>[row.key,row]));
+    const rows=records.map(r=>map.get(r.key));
+    for(const row of rows){
+      if(!row || !states.includes(row.portable) || !states.includes(row.installer)
+        || typeof row.note!=="string" || row.note.length>4000) throw Error();
+    }
+    if(dirty && !confirm("导入会替换当前未导出的记录。继续吗？")) return;
+    rows.forEach((row,i)=>{
+      const r=records[i];
+      r.controls[0].value=row.portable;
+      r.controls[1].value=row.installer;
+      r.note.value=row.note;
+      r.details.open=!!row.note;
+    });
+    dirty=false;
+    el("notice").textContent="已导入同一构建的记录。";
+    render();
+  } catch { el("notice").textContent="文件格式不完整，当前记录已保留。"; }
+};
+render();
+</script>
+</body></html>

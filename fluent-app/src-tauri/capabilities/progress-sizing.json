@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "progress-sizing",
+  "description": "Fit the transfer window height to its visible content.",
+  "windows": ["progress"],
+  "permissions": ["core:window:allow-set-size"]
+}

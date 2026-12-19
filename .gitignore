@@ -1,0 +1,46 @@
+# Rust 构建产物
+/target/
+**/target/
+
+# Tauri 构建产物
+/fluent-app/src-tauri/target/
+/fluent-app/dist/
+/fluent-app/src-tauri/resources/*.exe
+/fluent-app/src-tauri/resources/*.dll
+
+# 依赖目录
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 日志
+*.log
+
+# 临时文件
+.tmp/
+.tmp_*
+
+# 参考代码（第三方）
+reference/
+
+# 测试链接项目
+test_link/
+
+# 敏感配置
+.env
+.env.local
+*.pem
+*.key
+
+# 锁定文件保留
+# Cargo.lock 应该提交（二进制应用）

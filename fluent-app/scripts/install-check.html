@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>FluentCopy · 安装检查</title>
+<style>
+:root{color-scheme:light dark;--canvas:#f0f4f3;--paper:#fff;--ink:#172e2d;--sub:#506663;--edge:#d8e4e1;--tint:#e5f5ee;--accent:#096957;--on:#fff;--warn:#a63b16;--warm:#fff1e8}
+@media(prefers-color-scheme:dark){:root{--canvas:#121b1b;--paper:#192524;--ink:#e9f3ef;--sub:#b3c8c1;--edge:#354844;--tint:#213f39;--accent:#8ce2c8;--on:#092820;--warn:#ffb98e;--warm:#453026}}
+*{box-sizing:border-box}
+body{font:15px/1.65 "Segoe UI Variable Text","Microsoft YaHei UI",sans-serif;background:var(--canvas);color:var(--ink);margin:auto;max-width:860px;padding:clamp(18px,5vw,62px) 20px}
+header,footer,.row,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{font-weight:650;font-size:19px}
+header svg{color:var(--accent)}
+header small{font-size:13px;color:var(--sub);font-weight:500}
+header small:last-child{margin-left:auto}
+main{background:var(--paper);border:1px solid var(--edge);border-radius:22px;margin:24px 0 14px;overflow:hidden}
+section{padding:clamp(20px,4vw,38px)}
+section+section{border-top:1px solid var(--edge)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.3;letter-spacing:-.03em}
+h2{font-size:18px}
+p{color:var(--sub);margin-top:7px;max-width:60ch}
+.actions{margin-top:22px}
+button{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--edge);border-radius:9px;background:var(--paper);color:var(--ink);padding:9px 16px;cursor:pointer}
+#folder{background:var(--accent);border-color:var(--accent);color:var(--on)}
+button:hover{box-shadow:0 0 0 3px var(--tint)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+button:disabled{opacity:.65;cursor:progress}
+#result{padding-block:22px;background:var(--canvas)}
+#result[data-kind=ok]{background:var(--tint)}
+#result[data-kind=issue]{background:var(--warm)}
+.row{padding:14px 0;justify-content:space-between;gap:6px 12px}
+.row+.row{border-top:1px solid var(--edge)}
+.row small,code{font:12px/1.55 Consolas,monospace;overflow-wrap:anywhere;color:var(--sub)}
+.row small{display:block}
+.row b{font-size:14px;font-weight:600;color:var(--sub)}
+.row b.good{color:var(--accent)}
+.row b.bad{color:var(--warn)}
+.row>div{min-width:0}
+.rows{padding-block:8px}
+section.help{padding-block:18px}
+summary{cursor:pointer;font-weight:600}
+footer{justify-content:space-between;font-size:12px;color:var(--sub)}
+#report{width:100%;color:var(--ink);border:1px solid var(--edge);padding:10px;border-radius:6px;background:var(--canvas);resize:vertical}
+#copy{padding:5px 10px;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:480px){.actions button{width:100%}.row{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36" fill="none">
+<rect width="36" height="36" rx="10" fill="currentColor" opacity=".14"/>
+<path d="M8 20V10h8l3 3h8v5M8 22v4h8m4-3 3 3 6-7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+FluentCopy <small id="version"></small><small>本机离线检查</small>
+</header>
+<main>
+<section>
+<h1>检查安装文件</h1>
+<p>选择包含 FluentCopy.exe 和 resources 的文件夹。还没安装时，也可以核对从 U 盘带来的安装包或便携包。</p>
+<div class="actions"><button type="button" id="folder">选择程序目录</button><button type="button" id="package">核对安装包或 ZIP</button></div>
+<input hidden type="file" id="dir" webkitdirectory multiple>
+<input hidden type="file" id="file" accept=".exe,.zip">
+<noscript>请使用支持 JavaScript 的 Edge 或 Chrome 打开此文件。</noscript>
+</section>
+<section id="result" role="status" aria-live="polite">
+<h2 id="title">等待选择</h2>
+<p id="message">浏览器可能提示上传。页面已禁止网络连接，只读取本次核对需要的文件内容，不会更改文件。</p>
+</section>
+<section class="rows" id="rows" aria-label="文件明细"></section>
+<section class="help">
+<details><summary>没装 FastCopy，会影响正常复制吗？</summary>
+<p>本版的普通复制和移动可使用内置 Windows 文件操作。fcp.exe 属于可选的 FastCopy 扩展，不在必需组件清单内。旧路径失效时，可在控制面板中恢复自动查找。</p>
+<p>如果文件一致但拖动没有反应，请打开安全诊断，分别查看本地服务与 Explorer 接管状态。文件一致不能保证传输或资源管理器工作正常。</p>
+</details>
+</section>
+<section class="help" id="share" hidden>
+<details><summary>查看可分享的检查结果</summary>
+<p>摘要只含版本、构建编号和核对结果。可以选中文字直接复制。</p>
+<textarea readonly id="report" rows="7" aria-label="检查摘要"></textarea>
+<button id="copy" type="button">复制摘要</button>
+</details>
+</section>
+</main>
+<footer><span>SHA-256 · 仅适用于此构建</span><code id="build"></code></footer>
+<script id="manifest" type="application/json">__INSTALL_DATA__</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const release = JSON.parse(byId("manifest").textContent);
+const labels = ["主程序","资源管理器连接程序","资源管理器桥接组件","组件清单"];
+byId("version").textContent = release.version + " · x64";
+byId("build").textContent = release.build;
+
+function status(title, text, kind = "") {
+  byId("result").dataset.kind = kind;
+  byId("title").textContent = title;
+  byId("message").textContent = text;
+}
+function display(list) {
+  byId("rows").replaceChildren(...list.map(item => {
+    const row = document.createElement("div");
+    row.className = "row";
+    const name = document.createElement("div");
+    const index = release.components.indexOf(item.path);
+    name.textContent = index >= 0 ? labels[index] : item.path.endsWith(".zip") ? "便携包" : "安装包";
+    const relative = document.createElement("small");
+    relative.textContent = item.path;
+    name.append(relative);
+    const state = document.createElement("b");
+    state.className = item.ok === undefined ? "" : item.ok ? "good" : "bad";
+    state.textContent = item.state;
+    row.append(name,state);
+    return row;
+  }));
+}
+display(release.components.map(path => ({path,state:"待核对"})));
+async function check(item, file) {
+  if (!file) return "缺少文件";
+  if (file.size > 64 * 1024 * 1024) return "超出本页大小限制";
+  try {
+    const hash = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+    const hex = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2,"0")).join("");
+    if (hex !== release.hashes[item.path]) return "与本构建不同";
+    return "一致";
+  } catch { return "无法读取"; }
+}
+async function inspect(input, folder) {
+  if (!input.files.length) return;
+  byId("folder").disabled = byId("package").disabled = true;
+  byId("share").hidden = true;
+  byId("rows").replaceChildren();
+  try {
+    if (!globalThis.crypto?.subtle) {
+      status("此浏览器不支持本地校验","请在新版 Edge 或 Chrome 中直接打开此 HTML 文件。","issue");
+      return;
+    }
+    const selected = new Map();
+    let list;
+    if (folder) {
+      const allowed = new Map(release.components.map(key => [key.toLowerCase(),key]));
+      for (const file of input.files) {
+        const parts = file.webkitRelativePath.split("/");
+        const key = allowed.get(parts.slice(1).join("/").toLowerCase());
+        if (!key) continue;
+        if (selected.has(key)) {
+          status("存在重复文件名","请选择一个独立安装目录后重试。","issue");
+          return;
+        }
+        selected.set(key,file);
+      }
+      if (selected.size === 0) {
+        status("请重新选择程序目录","请选择包含 FluentCopy.exe 的那一层。便携版需要先完整解压，请勿只选 resources 文件夹。","issue");
+        return;
+      }
+      list = release.components;
+    } else {
+      const file = input.files[0];
+      const name = release.assets.find(key => key.toLowerCase() === file.name.toLowerCase());
+      if (!name) {
+        status("文件名与本版不匹配","请选择 " + release.assets.join(" 或 ") + "。微软运行时不在核对范围内。","issue");
+        return;
+      }
+      list = [name];
+      selected.set(name,file);
+    }
+    status("正在本机核对","每次只读取一个文件，请稍候。");
+    const results = list.map(path => ({path,state:"待核对"}));
+    display(results);
+    for (const item of results) {
+      item.state = await check(item, selected.get(item.path));
+      item.ok = item.state === "一致";
+      display(results);
+    }
+    const failed = results.filter(item => !item.ok);
+    if (failed.length) {
+      status(folder ? failed.length + " 项需要核对" : "安装文件需要核对",
+        folder ? "请确认版本和构建编号。若本次构建的组件确有缺失，请先结束传输并从托盘退出，再用同一安装包修复，或将便携包完整解压到新目录。"
+          : "请检查是否选对构建。文件不匹配或无法读取时，请先保留原文件，重新获取可信副本。","issue");
+    } else {
+      status(folder ? "4 个核心文件均一致" : "与本次构建一致",
+        folder ? "可打开控制面板继续查看接管状态。检查未运行任何程序或传输任务。"
+          : "文件内容与本次构建的记录相符。此检查不验证发布者签名。","ok");
+    }
+    byId("copy").textContent = "复制摘要";
+    byId("report").value = ["FluentCopy " + release.version, "构建 " + release.build,
+      ...results.map(item => item.path + "  " + item.state)].join("\n");
+    byId("share").hidden = false;
+  } catch {
+    status("这次检查没有完成","请确认文件仍在原处，重新选择后再试。","issue");
+  } finally {
+    input.value = "";
+    byId("folder").disabled = byId("package").disabled = false;
+  }
+}
+byId("dir").onchange = event => inspect(event.target,true);
+byId("file").onchange = event => inspect(event.target,false);
+byId("folder").onclick = () => byId("dir").click();
+byId("package").onclick = () => byId("file").click();
+byId("copy").onclick = async () => {
+  const field = byId("report");
+  const text = field.value;
+  try {
+    await navigator.clipboard.writeText(text);
+    if (text === field.value) byId("copy").textContent = "已复制";
+  } catch {
+    field.focus();
+    field.select();
+    byId("copy").textContent = "已选中，请按 Ctrl + C";
+  }
+};
+</script>
+</body>
+</html>

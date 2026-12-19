@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-glass-material="liquid_frosted">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FluentCopy 控制面板</title>
+  <link rel="stylesheet" href="/src/styles/fluent.css" />
+</head>
+<body class="panel-body">
+  <div class="app-window">
+    <header class="titlebar">
+      <div class="titlebar-brand">
+        <svg viewBox="0 0 20 20" width="20" height="20" role="img" aria-label="FluentCopy">
+          <rect x="2.5" y="2.5" width="15" height="15" rx="4" fill="currentColor" opacity=".16" />
+          <path d="M6 7h5.2L14 9.8V14H6V7Zm5 0v3h3" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
+        </svg>
+        <span>FluentCopy</span>
+        <span class="version-chip" id="title-version">1.0.3</span>
+      </div>
+      <div class="titlebar-buttons">
+        <button class="titlebar-btn" id="btn-min" aria-label="最小化">
+          <svg viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="最小化"><path d="M3 8.5h10" fill="none" stroke="currentColor" stroke-width="1" /></svg>
+        </button>
+        <button class="titlebar-btn close" id="btn-close" aria-label="关闭到托盘">
+          <svg viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="关闭"><path d="m4 4 8 8m0-8-8 8" fill="none" stroke="currentColor" stroke-width="1" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <div class="brand-mark">
+            <svg viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="FluentCopy 标志">
+              <rect x="3" y="3" width="26" height="26" rx="8" fill="currentColor" opacity=".17" />
+              <path d="M10 10.5h8l4 4V22H10V10.5Zm7.5 0V15H22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div><strong>FluentCopy</strong><span>文件传输中枢</span></div>
+        </div>
+
+        <div class="settings-search" role="search">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5" fill="none" stroke="currentColor" stroke-width="1.4" /><path d="m12.2 12.2 4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>
+          <input id="settings-search" type="search" autocomplete="off" spellcheck="false" placeholder="查找设置" aria-label="查找 FluentCopy 设置" aria-controls="settings-search-results" aria-expanded="false" />
+          <div class="settings-search-results" id="settings-search-results" role="listbox" aria-label="设置搜索结果" hidden></div>
+        </div>
+
+        <nav class="nav-list" aria-label="设置分类">
+          <button class="nav-item active" data-page-target="overview" aria-current="page">
+            <svg viewBox="0 0 20 20" width="20" height="20" role="img" aria-label="概览"><path d="M3 10 10 3l7 7v7H3v-7Zm5 7v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" /></svg>
+            <span>概览</span>
+          </button>
+          <button class="nav-item" data-page-target="integration">
+            <svg viewBox="0 0 20 20" width="20" height="20" role="img" aria-label="文件操作"><path d="M3.5 5h5l2 2H16.5v9h-13V5Zm3 6h7m-2.5-2.5L13.5 11 11 13.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span>文件操作</span>
+          </button>
+          <button class="nav-item" data-page-target="appearance">
+            <svg viewBox="0 0 20 20" width="20" height="20" role="img" aria-label="外观"><path d="M10 3a7 7 0 1 0 0 14c1.2 0 1.5-.7 1.1-1.4-.5-.9.1-1.6 1-1.6H14a3 3 0 0 0 3-3c0-4.4-3.1-8-7-8Z" fill="none" stroke="currentColor" stroke-width="1.4" /><circle cx="6.7" cy="8" r=".8" fill="currentColor" /><circle cx="9.3" cy="5.9" r=".8" fill="currentColor" /><circle cx="13" cy="7" r=".8" fill="currentColor" /></svg>
+            <span>主界面外观</span>
+          </button>
+          <button class="nav-item" data-page-target="transfer"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 12h3l2-4 2 5h3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>传输窗口</span></button>
+          <button class="nav-item" data-page-target="startup">
+            <svg viewBox="0 0 20 20" width="20" height="20" role="img" aria-label="启动与后台"><path d="M10 2.8v7.4m-4.9-5A7 7 0 1 0 15 5.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+            <span>启动与后台</span>
+          </button>
+          <button class="nav-item" data-page-target="engine">
+            <svg viewBox="0 0 20 20" width="20" height="20" role="img" aria-label="复制引擎"><path d="M7 3h6v3h2.5v8H13v3H7v-3H4.5V6H7V3Zm0 4.5h6v5H7v-5Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" /></svg>
+            <span>复制引擎</span>
+          </button>
+          <button class="nav-item" data-page-target="rehearsal" aria-label="传输彩排">
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M2.5 5.5h5l1.5 1.8h8.5V16h-15Zm4.7 5 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>传输彩排</span>
+          </button>
+          <button class="nav-item" data-page-target="tasks">
+            <svg viewBox="0 0 20 20" width="20" height="20" role="img" aria-label="任务记录"><path d="M5 3.5h10v13H5v-13Zm2.5 3h5m-5 3h5m-5 3h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>
+            <span>任务记录</span><span class="nav-count" id="active-task-count" hidden>0</span>
+          </button>
+          <button class="nav-item" data-page-target="recycle">
+            <svg viewBox="0 0 20 20" width="20" height="20" role="img" aria-label="Windows 回收站"><path d="M5.2 6.2h9.6l-.7 10H5.9l-.7-10ZM7.4 6.2V3.8h5.2v2.4M3.8 6.2h12.4M8.2 9v4.5m3.6-4.5v4.5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span>Windows 回收站</span><span class="nav-count" id="recycle-nav-count" hidden>0</span>
+          </button>
+          <button class="nav-item" data-page-target="safety">
+            <svg viewBox="0 0 20 20" width="20" height="20" role="img" aria-label="安全诊断"><path d="M10 2.8 16 5v4.4c0 3.7-2.2 6.3-6 7.8-3.8-1.5-6-4.1-6-7.8V5l6-2.2Zm-2.5 7.3 1.6 1.6 3.5-3.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span>安全诊断</span>
+          </button>
+          <button class="nav-item" data-page-target="about">
+            <svg viewBox="0 0 20 20" width="20" height="20" role="img" aria-label="关于"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.4" /><path d="M10 9v4m0-7v.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+            <span>关于</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-master">
+          <div><strong>FluentCopy 后台服务</strong><span id="master-caption">正在读取实际状态</span></div>
+          <label class="switch" title="暂停或恢复全部文件操作接管">
+            <input type="checkbox" id="master-enabled" aria-label="后台接管总开关" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </aside>
+
+      <main class="content" id="content">
+        <section class="page active" data-page="overview">
+          <div class="page-heading"><div><span class="eyebrow">控制面板</span><h1>文件传输，一处掌控</h1><p>拖入文件或文件夹即可新建传输。无需安装 FastCopy。</p></div>
+            <button type="button" id="new-transfer" class="primary-button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>新建传输</button>
+          </div>
+
+          <article class="pulse-card is-starting" id="runtime-card" aria-live="polite">
+            <div class="pulse-copy">
+              <div class="status-line"><span class="status-dot"></span><strong id="runtime-title">正在启动后台服务</strong></div>
+              <p id="runtime-detail">正在检查本地服务与 Explorer 接管状态。</p>
+              <code id="runtime-path"></code>
+            </div>
+            <div class="transfer-pulse" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="runtime-metrics">
+              <div><span>Explorer 桥接</span><strong id="metric-explorer">检测中</strong></div>
+              <div><span>文件操作</span><strong id="metric-engine">检测中</strong></div>
+              <div><span>活动任务</span><strong id="metric-tasks">0</strong></div>
+            </div>
+          </article>
+
+          <section class="info-banner config-recovery" id="config-recovery" aria-labelledby="config-recovery-title" hidden>
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M8.7 4.1a1.5 1.5 0 0 1 2.6 0l5.9 10.1a1.5 1.5 0 0 1-1.3 2.3H4.1a1.5 1.5 0 0 1-1.3-2.3L8.7 4.1Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 7.3v3.7m0 2.6v.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <div class="config-recovery-content">
+              <h2 id="config-recovery-title">配置读取失败</h2>
+              <p id="config-recovery-warning"></p>
+              <p id="config-recovery-status" role="status" tabindex="-1"></p>
+              <div class="config-recovery-actions">
+                <button class="secondary-button" id="config-recovery-open" type="button" aria-describedby="config-recovery-status">恢复上次配置</button>
+                <button class="secondary-button" id="config-recovery-cancel" type="button" hidden>取消</button>
+                <button class="primary-button" id="config-recovery-confirm" type="button" aria-describedby="config-recovery-status" hidden>确认恢复</button>
+              </div>
+            </div>
+          </section>
+
+          <article class="runtime-identity" aria-label="当前实际运行实例">
+            <div class="runtime-identity-grid">
+              <div><span>当前运行版本</span><strong id="runtime-running-version">检测中</strong></div>
+              <div><span>当前进程权限</span><strong id="runtime-elevation">检测中</strong></div>
+            </div>
+            <code id="runtime-running-executable">正在读取实际 EXE 路径…</code>
+            <p id="runtime-elevation-guidance">正在确认受保护位置的写入方式。</p>
+            <button class="secondary-button" id="restart-admin" type="button" hidden>以管理员身份重启</button>
+          </article>
+
+          <div class="section-title"><div><h2>常用控制</h2><p>最常调整的接管入口</p></div></div>
+          <div class="quick-grid">
+            <button class="quick-card" data-jump="integration">
+              <svg viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="文件操作"><path d="M4 6h6l2 2h8v11H4V6Zm4 7h8m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span><strong>文件操作接管</strong><small>复制、移动与粘贴开关</small></span>
+              <svg class="chevron" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="打开"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+            </button>
+            <button class="quick-card" data-jump="appearance">
+              <svg viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="主题颜色"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M12 4a8 8 0 0 0 0 16V4Z" fill="currentColor" opacity=".2" /></svg>
+              <span><strong>复制浮窗颜色</strong><small id="quick-theme-label">Windows 蓝</small></span>
+              <svg class="chevron" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="打开"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+            </button>
+            <button class="quick-card" data-jump="tasks">
+              <svg viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="任务"><path d="M6 4h12v16H6V4Zm3 5h6m-6 4h6m-6 4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+              <span><strong>最近任务</strong><small id="quick-task-label">暂无传输</small></span>
+              <svg class="chevron" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="打开"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+            </button>
+          </div>
+          <div class="section-title disk-heading"><div><h2>磁盘状态</h2><p>实时活动率，以及各卷容量与可用空间</p></div><span class="live-indicator"><i></i><span id="disk-activity">活动率采样中</span></span></div>
+          <div class="disk-grid" id="disk-grid" aria-live="polite">
+            <div class="disk-skeleton"></div><div class="disk-skeleton"></div>
+          </div>
+        </section>
+
+        <section class="page" data-page="integration">
+          <div class="page-heading"><div><span class="eyebrow">核心设置</span><h1>文件操作</h1><p>复制、移动分别控制操作类型；Explorer 提交是两者共用的总入口。</p></div></div>
+          <div class="settings-group">
+            <div class="setting-row"><div class="setting-icon"><svg viewBox="0 0 20 20" width="20" height="20" role="img" aria-label="复制"><rect x="6" y="6" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.4" /><path d="M13 6V4H4v9h2" fill="none" stroke="currentColor" stroke-width="1.4" /></svg></div><div class="setting-copy"><strong>复制</strong><span>接管拖拽复制、右键复制和工具栏复制</span></div><label class="switch"><input type="checkbox" id="copy-enabled" aria-label="接管复制操作" checked /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-icon"><svg viewBox="0 0 20 20" width="20" height="20" role="img" aria-label="移动"><path d="M3.5 6h5l2 2h6v8h-13V6Zm4 5h6m-2-2 2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></div><div class="setting-copy"><strong>移动与剪切</strong><span>接管跨目录移动、剪切后粘贴和拖拽移动</span></div><label class="switch"><input type="checkbox" id="move-enabled" aria-label="接管移动与剪切操作" checked /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-icon"><svg viewBox="0 0 20 20" width="20" height="20" role="img" aria-label="Explorer 总入口"><path d="M7 4h6v2h2v10H5V6h2V4Zm1 0h4m-4 6h4m-4 3h5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg></div><div class="setting-copy"><strong>Explorer 文件操作总入口</strong><span>关闭此总入口后，复制与移动开关仅保留偏好，不会接管新任务；重新开启即可恢复。</span></div><label class="switch"><input type="checkbox" id="paste-enabled" aria-label="Explorer 全部文件操作提交" checked /><span class="slider"></span></label></div>
+          </div>
+          <div class="info-banner"><svg viewBox="0 0 20 20" width="20" height="20" role="img" aria-label="安全执行"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.4" /><path d="M10 9v4m0-7v.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg><p>FluentCopy 内置 Windows 文件操作，无需另装工具。接管后由 FluentCopy 管理任务、冲突和进度。若已安装 FastCopy，普通复制还可使用它加速。未接管的操作由资源管理器直接处理。</p></div>
+        </section>
+
+        <section class="page" data-page="appearance">
+          <div class="page-heading"><div><span class="eyebrow">个性化</span><h1>主界面外观</h1><p>此页设置控制面板材质；传输窗口独立设置。主题色与按压反馈全局共用。</p></div></div>
+          <div class="settings-group">
+            <div class="setting-row"><div class="setting-copy"><strong>应用主题</strong><span>跟随系统，或固定浅色/深色</span></div><select class="select" id="theme-mode" aria-label="应用主题"><option value="system">跟随 Windows</option><option value="light">浅色</option><option value="dark">深色</option></select></div>
+            <div class="setting-row experimental-setting"><div class="setting-copy"><strong>控制面板折射 <em class="impact-low">实验</em></strong><span>传输浮窗始终使用所选液态材质；此开关只把短时边缘折射扩展到控制面板</span></div><label class="switch"><input type="checkbox" id="liquid-glass-experimental" aria-label="把液态玻璃边缘折射扩展到控制面板" checked /><span class="slider"></span></label></div>
+            <div class="glass-material-summary"><div class="setting-copy"><strong>液态玻璃质感</strong><span>三档都保留真实桌面背景与边缘折射；磨砂只用于平衡文字可读性。</span></div><output id="glass-material-summary" aria-live="polite">真实 · 通透易读 · 控制面板折射已开启</output></div>
+            <div class="setting-row"><div class="setting-copy"><strong>控制面板遮罩不透明度</strong><span>0% 移除遮罩与背景模糊；文字本身不会透明。</span></div><div class="material-range"><input id="panel-opacity-percent" type="range" min="0" max="100" value="100" aria-label="控制面板遮罩不透明度" /><output id="panel-opacity-output">100%</output></div></div>
+            <div class="setting-row" id="glass-frost-row"><div class="setting-copy"><strong>磨砂强度</strong><span id="glass-frost-caption">0% 关闭原生模糊；提高数值会增加阅读遮罩，只作用于控制面板</span></div><div class="material-range"><input type="range" id="glass-frost-percent" aria-label="磨砂强度百分比" min="0" max="100" step="1" value="34" /><output id="glass-frost-output" for="glass-frost-percent">34%</output></div></div>
+          </div>
+          <div class="material-mode-guide" id="material-mode-guide" role="radiogroup" aria-label="控制面板材质" aria-disabled="false">
+            <button type="button" data-material-guide="liquid" role="radio" aria-checked="false"><i aria-hidden="true"></i><strong>自然 · 极致通透</strong><span>中心几乎完全透明，折射集中在边缘；复杂背景可能影响文字。</span></button>
+            <button type="button" data-material-guide="liquid_frosted" class="active" role="radio" aria-checked="true"><i aria-hidden="true"></i><strong>真实 · 通透易读</strong><span>保留边缘通透感，中央使用较强阅读底色，避免与后方文字重叠。</span></button>
+            <button type="button" data-material-guide="frosted" role="radio" aria-checked="false"><i aria-hidden="true"></i><strong>柔和 · 系统磨砂</strong><span>由 Windows 合成背景模糊，优先保证文字可读；模糊半径由系统决定。</span></button>
+          </div>
+          <details class="advanced-settings appearance-advanced" id="appearance-advanced">
+            <summary><span>高级外观与弹性</span><small>磨砂材质、果冻反馈与回弹强度</small><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></summary>
+            <div class="advanced-settings-body">
+          <div class="section-title"><div><h2>FastCopy 参数</h2><p>可提前保存，仅对使用 FastCopy 的任务生效。</p></div></div>
+              <div class="settings-group compact-group">
+                <div class="setting-row"><div class="setting-copy"><strong>控制面板材质</strong><span>与上方三张卡片完全同步；用于键盘或精确选择。</span></div><select class="select-control" id="glass-material" aria-label="控制面板玻璃材质"><option value="liquid">自然 · 极致通透</option><option value="liquid_frosted" selected>真实 · 通透易读（推荐）</option><option value="frosted">柔和 · 清晰通透</option></select></div>
+                <div class="setting-row"><div class="setting-copy"><strong>果冻弹性反馈</strong><span>按住时向两侧舒展，拖动时跟随方向形变，松开后阻尼回弹；系统“减少动态效果”会自动关闭。</span></div><label class="switch"><input type="checkbox" id="jelly-interactions-enabled" aria-label="启用果冻弹性反馈" checked /><span class="slider"></span></label></div>
+                <div class="setting-row"><div class="setting-copy"><strong>拉伸长度</strong><span>按钮、开关共用；0% 关闭形变。长卡片最多延展 10 像素，避免挤到邻居。</span></div><div class="material-range"><input id="jelly-stretch-percent" type="range" min="0" max="100" value="60" aria-label="拉伸长度" /><output id="jelly-stretch-output">60%</output></div></div>
+                <div class="setting-row" id="jelly-elasticity-row"><div class="setting-copy"><strong>弹性强度</strong><span>调整回弹力度；下方独立调整拉伸长度。动画停止后不持续刷新。</span></div><div class="material-range"><input type="range" id="jelly-elasticity-percent" aria-label="果冻弹性强度百分比" min="0" max="100" step="1" value="72" /><output id="jelly-elasticity-output" for="jelly-elasticity-percent">72%</output></div></div>
+              </div>
+            </div>
+          </details>
+          <div class="accent-panel">
+            <div class="section-title"><div><h2>强调色</h2><p>按钮、状态轨道和复制浮窗颜色</p></div><code id="accent-value">#0078D4</code></div>
+            <div class="swatch-grid" id="accent-swatches">
+              <button class="color-swatch active" data-color="#0078D4" style="--swatch:#0078D4" aria-label="Windows 蓝"></button>
+              <button class="color-swatch" data-color="#2B88D8" style="--swatch:#2B88D8" aria-label="明亮蓝"></button>
+              <button class="color-swatch" data-color="#0067C0" style="--swatch:#0067C0" aria-label="深蓝"></button>
+              <button class="color-swatch" data-color="#0099BC" style="--swatch:#0099BC" aria-label="青蓝"></button>
+              <button class="color-swatch" data-color="#5B5FC7" style="--swatch:#5B5FC7" aria-label="靛蓝"></button>
+              <label class="custom-color" title="自定义颜色"><input type="color" id="custom-accent" aria-label="自定义强调色" value="#0078d4" /><svg viewBox="0 0 20 20" width="20" height="20" role="img" aria-label="自定义颜色"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg></label>
+            </div>
+
+          </div>
+        </section>
+
+        <section class="page" data-page="startup">
+          <p class="tray-exit-note">托盘右键可打开控制面板、查看任务，或退出并交还 Windows；请先结束正在传输的任务。</p>
+          <div class="page-heading"><div><span class="eyebrow">运行方式</span><h1>启动与后台</h1><p>主窗口关闭后，复制服务继续在系统托盘运行。</p></div></div>
+          <div class="settings-group">
+            <div class="setting-row"><div class="setting-copy"><strong>开机自动启动</strong><span id="autostart-system-status" role="status">登录 Windows 后启动 FluentCopy，由 Windows 的启动应用设置管理。</span></div><label class="switch"><input type="checkbox" id="autostart-enabled" aria-label="开机自动启动" aria-describedby="autostart-system-status" checked /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-copy"><strong>自动启动时不显示窗口</strong><span>直接驻留托盘，需要时双击托盘图标</span></div><label class="switch"><input type="checkbox" id="start-minimized" aria-label="自动启动时不显示窗口" checked /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-copy"><strong>关闭到系统托盘</strong><span>点击关闭按钮时隐藏控制面板，后台任务不受影响</span></div><label class="switch"><input type="checkbox" id="close-to-tray" aria-label="关闭到系统托盘" checked /><span class="slider"></span></label></div>
+            </div></section>
+        <section class="page" data-page="transfer">
+          <div class="page-heading"><div><span class="eyebrow">传输体验</span><h1>传输窗口</h1><p>只影响文件传输浮窗，不改变控制面板。显示开关不改变文件内容或执行引擎。</p></div></div>
+          <div class="settings-group"><div class="setting-row"><div class="setting-copy"><strong>传输窗口材质</strong><span>清透档背景更明显；默认档给文字留阅读底色；系统磨砂档优先保证阅读。</span></div><select id="transfer-material" class="select-control" aria-label="传输窗口材质"><option value="liquid">清透</option><option value="liquid_frosted" selected>均衡 · 易读</option><option value="frosted">柔和 · 系统磨砂</option></select></div>
+<div class="setting-row"><div class="setting-copy"><strong>传输窗口阅读遮罩强度</strong><span>通透档只调遮罩；系统磨砂档 0% 关闭模糊，非零时模糊半径由 Windows 决定。</span></div><div class="material-range"><input id="transfer-frost-percent" type="range" min="0" max="100" value="34" aria-label="传输窗口磨砂强度" /><output id="transfer-frost-output">34%</output></div></div>
+<div class="setting-row"><div class="setting-copy"><strong>传输窗口遮罩不透明度</strong><span>0% 完全移除背景遮罩与模糊；文字和操作按钮保持可见。</span></div><div class="material-range"><input id="transfer-opacity-percent" type="range" min="0" max="100" value="100" aria-label="传输窗口遮罩不透明度" /><output id="transfer-opacity-output">100%</output></div></div></div>
+<details class="advanced-settings"><summary>预览传输窗口</summary><div class="transfer-preview-host">            <div class="theme-preview" id="theme-preview">
+              <div class="preview-titlebar"><span>文件传输</span><i></i><i></i></div>
+              <div class="preview-body">
+                <div class="preview-icon" id="preview-icon" data-kind="folder" aria-hidden="true">
+                  <svg class="preview-kind-folder" viewBox="0 0 24 24"><path d="M3.5 6.5h6l2 2h9v10h-17v-12Z" fill="currentColor" opacity=".18"/><path d="M3.5 6.5h6l2 2h9v10h-17v-12Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></svg>
+                  <svg class="preview-kind-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6v-17Z" fill="currentColor" opacity=".15"/><path d="M6 3.5h8l4 4v13H6v-17Zm8 0v4h4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></svg>
+                  <svg class="preview-kind-archive" viewBox="0 0 24 24"><path d="M6 3.5h12v17H6v-17Z" fill="currentColor" opacity=".15"/><path d="M6 3.5h12v17H6v-17Zm5 0v2h2v2h-2v2h2v2h-2v2h2v3h-3v-3h1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="preview-copy"><strong id="preview-title">正在复制 128 个项目</strong><span id="preview-file-name">素材文件夹</span></div>
+                <strong class="preview-percent" id="preview-percent">62%</strong>
+                <div class="preview-track"><i id="preview-track-fill"></i></div>
+                <div class="preview-metrics"><span id="preview-size-label">2.4 GB</span><span id="preview-speed-label">1.2 GB/s</span><span>预计 18 秒</span></div>
+                <details><summary>详细信息</summary></details>
+              </div>
+            </div>
+            <details class="preview-editor">
+              <summary>调整浮窗预览</summary>
+              <div class="preview-editor-grid">
+                <label><span>项目名称</span><input id="preview-name-input" value="素材文件夹" maxlength="64" /></label>
+                <label><span>项目类型</span><select id="preview-kind-input"><option value="folder">文件夹</option><option value="file">普通文件</option><option value="archive">压缩包</option></select></label>
+                <label><span>总大小</span><input id="preview-size-input" value="2.4 GB" maxlength="20" /></label>
+                <label><span>实时速度</span><input id="preview-speed-input" value="1.2 GB/s" maxlength="20" /></label>
+                <label class="preview-range"><span>传输进度 <output id="preview-progress-output">62%</output></span><input type="range" id="preview-progress-input" min="0" max="100" value="62" /></label>
+              </div>
+            </details></div></details>
+          <div class="section-title"><h2>出现与关闭</h2></div><div class="settings-group">
+            <div class="setting-row"><div class="setting-copy"><strong>复制时显示进度浮窗</strong><span>新任务开始时弹出独立的 Windows 风格浮窗</span></div><label class="switch"><input type="checkbox" id="show-progress-window" aria-label="复制时显示进度浮窗" checked /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-copy"><strong>任务完成后</strong><span>默认等待你点击「完成」，也可选择立即或延时关闭</span></div><select class="select-control" id="progress-completion-policy" aria-label="任务完成后的进度浮窗行为"><option value="immediate">立即关闭浮窗</option><option value="delayed">延时关闭浮窗</option><option value="keep_visible" selected>保持显示，等待确认（推荐）</option></select></div>
+            <div class="setting-row"><div class="setting-copy"><strong>快速任务显示门槛</strong><span>已知文件小于此值时，允许先等待短暂完成；不扫描文件夹</span></div><div class="number-field"><input type="number" id="progress-window-min-mb" aria-label="快速任务浮窗大小门槛" min="0" max="1048576" value="1" inputmode="numeric" /><span>MB</span></div></div>
+            <div class="setting-row"><div class="setting-copy"><strong>快速任务等待</strong><span>等待期内已完成则不闪窗；保持显示模式不受影响</span></div><div class="number-field"><input type="number" id="progress-window-grace-ms" aria-label="快速任务浮窗等待毫秒" min="0" max="2000" value="180" inputmode="numeric" /><span>ms</span></div></div>
+            <div class="setting-row" id="progress-delay-row"><div class="setting-copy"><strong>延时关闭时间</strong><span>完成后显示可取消的倒计时，范围 1 到 300 秒</span></div><div class="number-field"><input type="number" id="progress-completion-delay" aria-label="进度浮窗延时关闭秒数" min="1" max="300" value="5" inputmode="numeric" /><span>秒</span></div></div>
+          </div>
+          <div class="section-title"><div><h2>传输浮窗显示</h2><p>每一项都可以独立关闭；这些选项只影响界面信息，不改变文件内容</p></div></div>
+          <div class="settings-group compact-group">
+            <div class="setting-row"><div class="setting-copy"><strong>实时速度曲线</strong><span>显示最近一段时间的速度趋势，不会为了画图额外扫描文件</span></div><label class="switch"><input type="checkbox" id="show-speed-graph" aria-label="显示实时速度曲线" checked /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-copy"><strong>预计剩余时间</strong><span>用平滑后的实时速度估算；速度波动时数值会跟随变化</span></div><label class="switch"><input type="checkbox" id="show-eta" aria-label="显示预计剩余时间" checked /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-copy"><strong>较上一秒速度变化</strong><span>显示实时传输速度比上一秒增加或减少了百分之多少</span></div><label class="switch"><input type="checkbox" id="show-speed-delta" aria-label="显示较上一秒速度变化" /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-copy"><strong>文件计数</strong><span>完成后显示文件总数。传输时显示引擎是否提供逐项计数。</span></div><label class="switch"><input type="checkbox" id="show-file-rate" aria-label="显示文件计数" checked /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-copy"><strong>显示当前项目路径</strong><span>引擎能确认路径时显示；关闭后可减少屏幕上的隐私信息</span></div><label class="switch"><input type="checkbox" id="show-current-item" aria-label="显示当前项目路径" checked /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-copy"><strong>记住详细信息展开状态</strong><span>在当前浮窗中沿用上一次展开状态。浮窗重建后默认收起。</span></div><label class="switch"><input type="checkbox" id="remember-progress-details" aria-label="记住详细信息展开状态" /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-copy"><strong>停止任务前确认</strong><span>涉及替换或合并的任务始终需要确认，原有目标无法自动还原。</span></div><label class="switch"><input type="checkbox" id="cancel-confirmation" aria-label="停止任务前确认" checked /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-copy"><strong>安全撤销记录 · 内测</strong><span>默认关闭，升级后需重新选择开启。开启会全文读取目标文件，可能明显延长大文件完成时间；撤销与恢复仍待完整验收。停止任务时的回滚保护继续保留</span></div><label class="switch"><input type="checkbox" id="safe-undo-enabled" aria-label="安全撤销记录（内测）" /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-copy"><strong>撤销记录保留时间</strong><span>清理后无法再通过该记录撤销。保留运行中和待核对的任务，不删除实际文件。</span></div><select class="select-control" id="undo-retention-days" aria-label="撤销记录保留时间"><option value="1">1 天</option><option value="7">7 天</option><option value="30" selected>30 天（推荐）</option><option value="90">90 天</option><option value="0">永久保留</option></select></div>
+            <div class="setting-row"><div class="setting-copy"><strong>撤销历史数量上限</strong><span>超出上限时先清理最旧的已结束记录。支持 10 到 10000 项。</span></div><div class="number-field"><input type="number" id="undo-history-limit" aria-label="撤销历史数量上限" min="10" max="10000" value="1000" /><span>项</span></div></div>
+            <div class="setting-row"><div class="setting-copy"><strong>速度曲线时间范围</strong><span>可选 10 到 300 秒；范围越大只会增加少量内存中的采样点</span></div><div class="number-field"><input type="number" id="progress-graph-window" aria-label="速度曲线时间范围" min="10" max="300" value="60" /><span>秒</span></div></div>
+          </div>
+
+        </section>
+
+        <section class="page" data-page="engine">
+          <div class="page-heading"><div><span class="eyebrow">高级设置</span><h1>复制引擎</h1><p>选择由 FluentCopy 接管文件操作，或交给 Windows 资源管理器。</p></div></div>
+          <div class="engine-choice" id="engine-choice" role="radiogroup" aria-label="复制引擎选择">
+            <button class="engine-option is-selected" id="engine-fastcopy" role="radio" aria-checked="true"><span class="radio-dot" aria-hidden="true"></span><div class="engine-option-copy"><strong>FluentCopy 接管</strong><p>使用内置 Windows 文件操作，由 FluentCopy 管理任务和进度。</p></div><span class="recommended">推荐</span><span class="engine-selection-state" id="engine-fastcopy-state">已选择</span></button>
+            <button class="engine-option" id="engine-native" role="radio" aria-checked="false"><span class="radio-dot" aria-hidden="true"></span><div class="engine-option-copy"><strong>Windows 原生复制</strong><p>停止接管新的 Explorer 操作，但保留控制面板和桥接偏好</p></div><span class="engine-selection-state" id="engine-native-state">选择</span></button>
+          </div>
+          <article class="engine-state-strip" id="engine-state-strip" data-tone="starting" aria-live="polite">
+            <div class="engine-state-icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20"><path d="M3.5 6h5l2 2h6v8h-13V6Zm4 5h6m-2-2 2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+            <div class="engine-state-copy"><strong id="engine-state-title">正在读取实际引擎</strong><span id="engine-state-detail">设置值与 Explorer 实际桥接状态会分别确认。</span></div>
+            <dl><div><dt>接管状态</dt><dd id="engine-actual">检测中</dd></div><div><dt>Explorer</dt><dd id="engine-bridge-actual">检测中</dd></div></dl>
+          </article>
+          <section class="settings-group optional-engine" aria-labelledby="fastcopy-heading">
+            <div class="setting-row">
+              <div class="setting-copy">
+                <strong id="fastcopy-heading">FastCopy 扩展（可选）</strong>
+                <span id="fastcopy-detail">正在检查本机已有的 FastCopy。</span>
+                <code id="fastcopy-location" dir="auto" hidden></code>
+                <span id="fastcopy-result" role="status" aria-live="polite"></span>
+              </div>
+              <div class="optional-engine-actions">
+                <button type="button" class="secondary-button small" id="reset-fastcopy-path" hidden>恢复自动查找</button>
+                <button type="button" class="secondary-button small" id="redetect-fastcopy" aria-describedby="fastcopy-detail" disabled>重新检测</button>
+              </div>
+            </div>
+          </section>
+          <section class="settings-group copy-routing" aria-labelledby="copy-routing-heading">
+            <div class="setting-copy">
+              <strong id="copy-routing-heading">普通复制方式</strong>
+              <span id="copy-routing-hint">仅适用于 FluentCopy 接管且两种引擎都可用的复制。下一笔优先，入队后生效。移动、提权和同名改名会保留选择。退出程序后恢复自动。</span>
+            </div>
+            <div class="copy-routing-controls">
+              <div><label for="copy-session">本次会话</label>
+                <select id="copy-session" class="select-control" aria-label="本次会话的复制方式" disabled>
+                  <option value="auto">自动（内置规则）</option><option value="fast_copy" disabled>FastCopy（检测中）</option><option value="windows_semantic">Windows 文件操作</option>
+                </select>
+              </div>
+              <div><label for="copy-next">仅下一笔</label>
+                <select id="copy-next" class="select-control" aria-label="仅下一笔复制方式" disabled>
+                  <option value="">跟随本次会话</option><option value="auto">自动（内置规则）</option><option value="fast_copy" disabled>FastCopy（检测中）</option><option value="windows_semantic">Windows 文件操作</option>
+                </select>
+              </div>
+            </div>
+            <div class="routing-notice" hidden><span id="copy-routing-error" role="alert"></span><button id="copy-routing-retry" type="button" class="secondary-button small">重新读取</button></div>
+          </section>
+          <div class="section-title profile-heading"><div><h2>传输策略预设</h2><p>预设同时保存通用设置与 FastCopy 参数。降速、校验及 ACL 等参数仅在使用 FastCopy 时生效。</p></div><span class="profile-save-state" id="profile-save-state" aria-live="polite" aria-atomic="true">当前：均衡</span></div>
+          <div class="profile-grid" id="performance-profiles" aria-label="传输策略预设">
+            <button class="profile-card" data-profile="maximum_speed" aria-pressed="false"><span>1</span><strong>极速传输</strong><p>最高吞吐，不保存撤销记录、不校验、不刷新 Explorer</p><em>速度最优</em></button>
+            <button class="profile-card" data-profile="speed_priority" aria-pressed="false"><span>2</span><strong>速度优先</strong><p>全速传输，关闭额外全文读取和完成刷新</p><em>适合大量小文件</em></button>
+            <button class="profile-card active" data-profile="balanced" aria-pressed="true"><span>3</span><strong>均衡</strong><p>保留进度和目录刷新，内测撤销默认关闭</p><em>默认推荐</em></button>
+            <button class="profile-card" data-profile="responsiveness" aria-pressed="false"><span>4</span><strong>前台流畅</strong><p>FastCopy 自动降速并降低 I/O 优先级</p><em>边工作边传输</em></button>
+            <button class="profile-card" data-profile="integrity" aria-pressed="false"><span>5</span><strong>完整性优先</strong><p>开启精确统计与 FastCopy 校验、ACL 和数据流</p><em>重要归档</em></button>
+          </div>
+          <div class="settings-group profile-options">
+            <div class="setting-row"><div class="setting-copy"><strong>极速传输总开关</strong><span>开启后立即应用第一档；关闭时恢复“均衡”预设</span></div><label class="switch"><input type="checkbox" id="extreme-speed-enabled" aria-label="极速传输总开关" /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-copy"><strong>同名冲突处理</strong><span>共五种明确策略；默认无损保留两者，并使用“- 副本”名称避免快速粘贴竞态</span></div><select class="select-control" id="conflict-policy" aria-label="同名冲突处理"><option value="auto">1. 智能无损处理（推荐）</option><option value="keep_both">2. 自动改名并保留两者</option><option value="replace">3. 替换现有项目（会覆盖）</option><option value="ask_app">4. 每次询问（FluentCopy）</option><option value="skip">5. 自动跳过同名项目</option></select></div>
+          </div>
+          <details class="advanced-settings" id="engine-advanced">
+            <summary><span>高级设置</span><small>逐项调整引擎、Windows 兼容机制与原生回退路径</small><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></summary>
+            <div class="advanced-settings-body">
+          <div class="section-title"><div><h2>FastCopy 参数</h2><p>可提前保存，仅对使用 FastCopy 的任务生效。</p></div></div>
+          <div class="settings-group compact-group">
+            <div class="setting-row"><div class="setting-copy"><strong>缓冲区大小</strong><span>0 表示由 FastCopy 自动决定</span></div><div class="number-field"><input type="number" id="bufsize" aria-label="FastCopy 缓冲区大小（MB）" min="0" max="4096" value="0" /><span>MB</span></div></div>
+            <div class="setting-row"><div class="setting-copy"><strong>磁盘读写策略 <em class="impact-low">低开销</em></strong><span>自动判断同盘顺序读写或跨盘并行读写；手动模式仅供诊断</span></div><select class="select-control" id="disk-mode" aria-label="磁盘读写策略"><option value="auto">自动判断（推荐）</option><option value="same">强制同盘模式</option><option value="different">强制跨盘模式</option></select></div>
+            <div class="setting-row"><div class="setting-copy"><strong>传输优先级 <em class="impact-low">低开销</em></strong><span>全速提供最高吞吐；自动降速会为前台应用让出磁盘</span></div><select class="select-control" id="speed-mode" aria-label="传输优先级"><option value="full">全速（推荐）</option><option value="autoslow">自动降速</option></select></div>
+            <div class="setting-row"><div class="setting-copy"><strong>低 I/O 优先级 <em class="impact-medium">降低速度</em></strong><span>减少传输对前台操作的影响，但会主动降低吞吐</span></div><label class="switch"><input type="checkbox" id="low-io" aria-label="低 I/O 优先级" /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-copy"><strong>传输后校验 <em class="impact-high">高开销</em></strong><span>写入后重新读取并验证数据，可靠性更高但接近增加一次完整读盘</span></div><label class="switch"><input type="checkbox" id="verify" aria-label="传输后校验" /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-copy"><strong>复制 ACL 权限 <em class="impact-medium">中等开销</em></strong><span>保留 NTFS 权限；普通个人文件通常无需开启</span></div><label class="switch"><input type="checkbox" id="copy-acl" aria-label="复制 ACL 权限" /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-copy"><strong>备用数据流 <em class="impact-medium">中等开销</em></strong><span>保留 NTFS Alternate Data Streams，关闭可减少额外元数据处理</span></div><label class="switch"><input type="checkbox" id="copy-stream" aria-label="复制备用数据流" checked /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-copy"><strong>重解析点语义 <em class="impact-low">低开销</em></strong><span>保留符号链接和联接点本身，避免误复制链接后的整棵目录</span></div><label class="switch"><input type="checkbox" id="copy-reparse" aria-label="重解析点语义" checked /><span class="slider"></span></label></div>
+          </div>
+
+          <div class="section-title"><div><h2>Windows 兼容机制</h2><p>可独立控制 Explorer 接管、安全回退和目录刷新</p></div></div>
+          <div class="settings-group compact-group">
+            <div class="setting-row"><div class="setting-copy"><strong>Explorer IFileOperation 桥接偏好（辅助开关） <em class="impact-low">IPC 20ms</em></strong><span id="shell-hook-caption">选择 FluentCopy 后，开启桥接才能接管 Explorer。</span></div><label class="switch"><input type="checkbox" id="shell-hook-enabled" aria-label="Explorer IFileOperation 桥接偏好" checked /><span class="slider"></span></label></div>
+            <div class="setting-row safety-invariant"><div class="setting-copy"><strong>故障时自动交还 Windows <em class="impact-low">安全保护</em></strong><span>永久开启：服务、管道或桥接异常时，后台接管握手共用 20ms 硬上限，然后立即使用 Windows；不能关闭，避免长期拖慢 Explorer</span></div><label class="switch safety-locked" title="安全保护不可关闭"><input type="checkbox" id="fail-open-locked" aria-label="故障时自动交还 Windows（永久开启）" checked disabled /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-copy"><strong>目标目录权限预检 <em class="impact-low">低开销</em></strong><span>在需要时补充目标权限诊断，所有任务仍进行基本权限验证。</span></div><label class="switch"><input type="checkbox" id="destination-preflight-enabled" aria-label="目标目录权限预检" checked /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-copy"><strong>完成后刷新 Explorer <em class="impact-low">低开销</em></strong><span>每个任务仅在完成时通知一次目标目录，不会逐文件刷新</span></div><label class="switch"><input type="checkbox" id="shell-refresh-enabled" aria-label="Explorer 目录刷新通知" checked /><span class="slider"></span></label></div>
+            <div class="setting-row"><div class="setting-copy"><strong>精确进度预扫描 <em class="impact-high">高开销</em></strong><span>默认关闭并立即直传；开启后会递归统计文件总数和大小，海量小文件启动更慢</span></div><label class="switch"><input type="checkbox" id="exact-progress-enabled" aria-label="精确进度预扫描" /><span class="slider"></span></label></div>
+          </div>
+          <div class="info-banner engine-safety-note"><svg viewBox="0 0 20 20" width="20" height="20" role="img" aria-label="故障回退说明"><path d="M10 2.8 16 5v4.4c0 3.7-2.2 6.3-6 7.8-3.8-1.5-6-4.1-6-7.8V5l6-2.2Zm-2.5 7.3 1.6 1.6 3.5-3.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg><p><strong>安全边界：</strong>交接完成前可以无缝回退 Windows；任务已经开始写入后，为避免重复文件或覆盖，系统不会自动重放同一任务。此时可在任务记录中取消，并让之后的新操作继续使用 Windows。</p></div>
+          <button class="secondary-button" id="open-fastcopy-settings" hidden><svg viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="设置"><path d="M8 2.5v2m0 7v2M2.5 8h2m7 0h2M4.1 4.1l1.4 1.4m5 5 1.4 1.4m0-7.8-1.4 1.4m-5 5-1.4 1.4" stroke="currentColor" stroke-width="1.2" /><circle cx="8" cy="8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>打开 FastCopy 原生设置</button>
+
+          <div class="section-title path-title"><div><h2>原生回退路径</h2><p>这些路径始终使用 Windows 原生复制</p></div></div>
+          <div class="rule-list" id="blacklist"></div>
+          <div class="rule-add"><input type="text" id="new-blacklist" aria-label="新增 Windows 原生回退路径" placeholder="例如 C:\\Windows\\" /><button class="primary-button" id="add-blacklist">添加路径</button></div>
+            </div>
+          </details>
+        </section>
+
+        <section class="page" data-page="rehearsal">
+          <div class="page-heading"><div><h1>传输彩排</h1><p>预览把一个源文件夹复制到目标目录时的落点、同名项和空间占用。</p></div></div>
+          <form class="settings-group rehearsal-card" id="rehearsal-form">
+            <div class="rehearsal-field">
+              <label for="rehearsal-source">源文件夹</label>
+              <input id="rehearsal-source" type="text" autocomplete="off" spellcheck="false" placeholder="选择或输入要复制的文件夹路径" required />
+              <button class="secondary-button" id="rehearsal-choose-source" type="button">浏览</button>
+            </div>
+            <div class="rehearsal-field">
+              <label for="rehearsal-destination">目标目录</label>
+              <input id="rehearsal-destination" type="text" autocomplete="off" spellcheck="false" placeholder="选择或输入接收文件夹的目录路径" required />
+              <button class="secondary-button" id="rehearsal-choose-destination" type="button">浏览</button>
+            </div>
+            <div class="rehearsal-actions">
+              <button class="secondary-button" id="rehearsal-start" type="submit" disabled>开始彩排</button>
+              <button class="secondary-button" id="rehearsal-cancel" type="button" hidden>停止扫描</button>
+              <span>仅检查本地文件夹。彩排只读。</span>
+            </div>
+          </form>
+          <p id="rehearsal-status" class="rehearsal-status" role="status">选好两个位置后开始彩排。</p>
+          <p id="rehearsal-progress" class="rehearsal-progress" hidden></p>
+          <div class="settings-group rehearsal-card" id="rehearsal-result" hidden>
+            <div class="rehearsal-planned"><h2>预计写入位置</h2><code id="rehearsal-planned"></code></div>
+            <div class="rehearsal-summary" id="rehearsal-summary">
+              <dl class="rehearsal-metrics">
+                <div><dt id="rehearsal-size-label">预计源文件用量</dt><dd id="rehearsal-size"></dd></div>
+                <div><dt>目标可用空间</dt><dd id="rehearsal-space"></dd></div>
+                <div><dt>已统计项目</dt><dd id="rehearsal-counts"></dd></div>
+              </dl>
+              <p id="rehearsal-capacity" class="rehearsal-status"></p>
+              <p class="rehearsal-note">按源文件逻辑大小合计，未抵扣现有同名项或计入文件系统额外占用。写入权限在实际复制时检查。</p>
+              <section>
+                <h2>同名项</h2>
+                <p id="rehearsal-conflict-note" class="rehearsal-note"></p>
+                <ul id="rehearsal-conflicts" class="rehearsal-list" aria-label="发现的同名项"></ul>
+                <button class="secondary-button" id="rehearsal-more" type="button" hidden>显示更多</button>
+              </section>
+              <section id="rehearsal-issue-section" hidden>
+                <h2>未完整检查的位置</h2>
+                <p id="rehearsal-issue-note" class="rehearsal-note"></p>
+                <ul id="rehearsal-issues" class="rehearsal-list"></ul>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page="tasks">
+          <div class="page-heading"><div><span class="eyebrow">后台操作</span><h1>任务记录</h1><p>任务由 FluentCopy 独立监控，Explorer 重启不会结束已启动的复制进程。</p></div><button class="secondary-button" id="open-progress"><svg viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="浮窗"><path d="M2.5 3.5h11v9h-11v-9Zm3 9v1h5v-1" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>打开进度浮窗</button></div>
+          <div class="routing-notice" hidden><span id="task-routing-error" role="alert"></span><button id="task-routing-dismiss" type="button" class="secondary-button small">知道了</button></div>
+          <p id="task-load-error" class="task-error" role="status" hidden></p>
+          <div class="task-list" id="task-list"><div class="empty-state">等待读取任务记录</div></div>
+          <details class="recovery-readonly" id="recovery-readonly">
+            <summary><div><span class="eyebrow">更多记录</span><strong id="recovery-heading">历史记录与异常核对</strong><small id="recovery-hint" role="status">展开查看历史操作和记录路径</small></div><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></summary>
+            <div class="recovery-readonly-body">
+            <header><div><span class="eyebrow">持久化记录</span><h2>操作与核对</h2></div><div class="recovery-header-actions"><button class="secondary-button small" id="history-refresh">刷新记录</button></div></header>
+            <div class="recovery-state" id="recovery-summary" data-state="idle"><div class="recovery-state-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3v4m0 10v4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8M3 12h4m10 0h4M5.6 18.4l2.8-2.8m7.2-7.2 2.8-2.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg></div><div><strong id="recovery-state-title">正在等待读取持久化记录</strong><p id="recovery-state-detail">不会按文件名猜测位置，也不会自动移动、覆盖或删除任何文件。</p></div></div>
+            <div class="history-filter">
+              <label for="history-query">筛选记录</label>
+              <input id="history-query" type="search" placeholder="文件、路径、原因或 #记录号" autocomplete="off" aria-controls="operation-history-list" disabled />
+              <button type="button" class="secondary-button small history-attention-filter" aria-pressed="false" aria-controls="operation-history-list" hidden>只看需检查</button>
+              <span id="history-filter-status" role="status" hidden></span>
+            </div>
+            <div class="history-list" id="operation-history-list" aria-busy="false"></div>
+            </div>
+          </details>
+        </section>
+
+        <section class="page" data-page="recycle">
+          <div class="page-heading recycle-heading"><div><span class="eyebrow">Windows 文件管理</span><h1>回收站</h1><p>查看当前账户的 Windows 回收站。恢复会回到原位置，永久操作无法撤销。</p></div><button class="secondary-button" id="recycle-refresh" aria-controls="recycle-list"><svg viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="刷新"><path d="M13 5.3V2.7m0 0h-2.6M13 2.7 10.9 4.8A5.5 5.5 0 1 0 13.2 9" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></svg>刷新</button></div>
+          <div class="recycle-commandbar" aria-label="回收站操作">
+            <label class="recycle-select-all"><input type="checkbox" id="recycle-select-all" aria-label="选择全部回收站项目" aria-controls="recycle-list" /><span>全选</span></label>
+            <span class="recycle-selection-count" id="recycle-selected-count" aria-live="polite">已选择 0 项</span>
+            <div class="recycle-actions">
+              <button class="secondary-button" id="recycle-restore" disabled><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 3.5v3.2h3.2" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></svg>恢复所选</button>
+              <button class="danger-button" id="recycle-delete" disabled><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 5h7l-.5 8H5l-.5-8ZM6 5V3h4v2m-7 0h10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>永久删除</button>
+              <button class="danger-button" id="recycle-empty" disabled>清空回收站</button>
+            </div>
+          </div>
+          <div class="recycle-status" id="recycle-status" aria-live="polite" aria-atomic="true">打开本页后将读取 Windows 回收站。</div>
+          <div class="recycle-list-shell">
+            <div class="recycle-list-header" aria-hidden="true"><span>名称</span><span>原位置</span><span>删除时间</span><span>大小</span></div>
+            <div class="recycle-list" id="recycle-list" role="list" aria-label="Windows 回收站项目" aria-busy="false"><div class="recycle-placeholder">正在等待读取…</div></div>
+          </div>
+          <p class="recycle-token-note">为避免对错误项目执行操作，每次刷新都会重新生成本次列表的安全选择标识，并清除旧选择。</p>
+        </section>
+
+        <section class="page" data-page="safety">
+          <div class="page-heading"><div><span class="eyebrow">故障保护</span><h1>Explorer 安全诊断</h1><p>检查 Explorer 实例的桥接覆盖和回退状态；已启动任务由后台继续处理。</p></div></div>
+          <div class="safety-grid">
+            <article><span>热路径总上限</span><strong>20 ms</strong><p>连接、响应和提交共享一个截止时间；服务未就绪或超时立即回退 Windows。</p></article>
+            <article><span>桥接生命周期</span><strong id="safety-hook">检测中</strong><p>就绪时可接管兼容的文件操作。关闭后交还 Windows，桥接组件留在当前 Explorer 进程中，便于同一构建重新启用。</p></article>
+            <article><span>后台服务</span><strong id="safety-service">检测中</strong><p>使用版本化内核事件；不在 Explorer 热路径读写健康标记文件。</p></article>
+            <article><span>运行任务</span><strong id="safety-tasks">0</strong><p>已接管的传输独立于 Explorer 运行。切回原生模式只影响新操作。</p></article>
+            <article><span>故障回退保护</span><strong id="safety-fallback">检测中</strong><p>服务不可用、管道繁忙或 IPC 在 20ms 总期限内未确认接管时，新操作立即交还 Windows。已开始写入的任务不会自动重放，避免重复或覆盖。</p></article>
+            <article><span>当前实际运行版本</span><strong id="safety-running-version">检测中</strong><p><code id="safety-running-executable">正在读取实际 EXE 路径…</code></p></article>
+            <article><span>当前进程权限</span><strong id="safety-elevation">检测中</strong><p id="safety-elevation-guidance">正在确认受保护位置的写入方式。</p><button class="secondary-button small" id="safety-restart-admin" type="button" hidden>以管理员身份重启</button></article>
+          </div>
+          <div class="settings-group safety-actions">
+            <div class="setting-row"><div class="setting-copy"><strong>把新操作交还 Windows</strong><span>切换到 Windows 原生复制。桥接组件会留在当前 Explorer 进程，已启动的任务由后台继续处理。</span></div><button class="danger-button" id="disable-shell-bridge"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2.4v5.2m-3.7-3A5.5 5.5 0 1 0 11.7 4.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>切回 Windows</button></div>
+            <div class="setting-row"><div class="setting-copy"><strong>恢复 FluentCopy 接管</strong><span>自动恢复桥接偏好，只向当前未接管的 Explorer 进程接入；实际状态会在界面确认。</span></div><button class="secondary-button" id="enable-shell-bridge"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13 5.3V2.7m0 0h-2.6M13 2.7 10.9 4.8A5.5 5.5 0 1 0 13.2 9" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></svg>恢复接管</button></div>
+          </div>
+          <div class="info-banner" id="safety-error-banner"><svg viewBox="0 0 20 20" width="20" height="20" role="img" aria-label="诊断"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.4" /><path d="M10 6v5m0 3v.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg><p id="safety-error">当前没有 Explorer 桥接错误。</p></div>
+          <div class="settings-group safety-actions" id="runtime-diagnostics" hidden>
+            <div class="setting-row"><div class="setting-copy"><strong>运行诊断</strong><span>复制当前版本、后台服务、Explorer 接管和启动状态，方便反馈故障。</span></div><button class="secondary-button" id="copy-runtime-diagnostics" type="button">复制诊断摘要</button></div>
+            <textarea id="runtime-diagnostics-text" class="runtime-diagnostics-text" rows="8" aria-label="可手动复制的运行诊断摘要" readonly hidden></textarea>
+          </div>
+        </section>
+
+        <section class="page" data-page="about">
+          <div class="page-heading"><div><span class="eyebrow">版本与信息</span><h1>关于 FluentCopy</h1><p>为 Windows 文件资源管理器打造的高速传输控制层。</p></div></div>
+          <div class="about-hero"><div class="about-logo"><svg viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="FluentCopy"><rect x="4" y="4" width="40" height="40" rx="12" fill="currentColor" opacity=".15" /><path d="M15 16h12l7 7v10H15V16Zm11 0v8h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" /></svg></div><div><h2>FluentCopy <span id="about-version">1.0.3</span></h2><p>Windows 10/11 x64</p></div></div>
+          <div class="developer-card"><div><span>开发人员</span><strong id="developer-name">cao12</strong></div><button class="secondary-button" id="contact-developer">联系开发者</button><code id="developer-email" hidden>cao123_2024@qq.com</code></div>
+          <div class="developer-card"><div><span>LUMINA 程序专区</span><strong>程序建议</strong></div><button class="secondary-button" id="open-program-feedback">提交建议</button></div>
+          <section id="app-updates"></section>
+          <div class="section-title changelog-heading"><div><h2>更新日志</h2><p>当前安装包含的版本记录</p></div></div>
+          <div class="changelog" id="changelog"></div>
+          <p class="copyright">© 2026 cao12 · FluentCopy 使用 MIT 许可证发布</p>
+        </section>
+      </main>
+    </div>
+  </div>
+  <dialog class="setting-help-dialog" id="setting-help-dialog" aria-labelledby="setting-help-title">
+    <form method="dialog">
+      <header><div class="help-icon" aria-hidden="true">!</div><div><span>设置说明</span><h2 id="setting-help-title">功能说明</h2></div><button class="icon-button" value="cancel" aria-label="关闭说明"><svg viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="关闭"><path d="m4 4 8 8m0-8-8 8" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" /></svg></button></header>
+      <div class="setting-help-content"><p id="setting-help-description"></p><section><strong>开启或选择后</strong><p id="setting-help-effect"></p></section><section><strong>举个例子</strong><p id="setting-help-example"></p></section></div>
+      <footer><button class="primary-button" value="confirm">知道了</button></footer>
+    </form>
+  </dialog>
+  <dialog class="app-conflict-dialog" data-app-conflict aria-labelledby="app-conflict-title" aria-describedby="app-conflict-summary">
+    <div class="app-conflict-shell">
+      <header class="app-conflict-heading">
+        <div class="app-conflict-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="20" height="20" role="img" aria-label="同名项目"><path d="M5 3.5h7l3 3V16H5V3.5Zm7 0V7h3M7.5 10h5M7.5 12.8h5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </div>
+        <div><span>需要你的选择</span><h2 id="app-conflict-title">发现同名项目</h2><p id="app-conflict-summary" data-conflict-count></p></div>
+      </header>
+      <div class="app-conflict-paths" aria-label="冲突位置">
+        <div><span>来源（首项）</span><code data-conflict-source></code></div>
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <div><span>目标（首项）</span><code data-conflict-target></code></div>
+      </div>
+      <details class="app-conflict-items" data-conflict-details>
+        <summary data-conflict-details-summary>查看本批冲突项目</summary>
+        <ol data-conflict-items></ol>
+      </details>
+      <div class="app-conflict-batch-note">
+        <svg viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="批量应用"><path d="m3.5 8.2 2.6 2.6 6.4-6.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <span data-conflict-batch-note>此选择会应用到本批剩余项目</span>
+      </div>
+      <p class="app-conflict-error" data-conflict-error role="alert" hidden></p>
+      <div class="app-conflict-actions" aria-label="同名项目处理方式">
+        <button class="conflict-decision recommended" id="conflict-decision-keep-both" data-conflict-decision="keep_both" type="button"><strong>保留两者</strong><span>自动生成不重复的新名称</span><small>推荐 · 不覆盖内容</small></button>
+        <button class="conflict-decision" id="conflict-decision-auto" data-conflict-decision="auto" type="button"><strong>智能处理</strong><span data-conflict-auto-description>复制时保留两者，移动时跳过冲突</span></button>
+        <button class="conflict-decision danger" id="conflict-decision-replace" data-conflict-decision="replace" type="button"><strong>替换目标</strong><span>替换或合并后，原有目标无法自动还原</span></button>
+        <button class="conflict-decision" id="conflict-decision-skip" data-conflict-decision="skip" type="button"><strong>跳过</strong><span>保留目标，跳过这些来源项目</span></button>
+      </div>
+      <p class="app-conflict-status" data-conflict-status role="status" aria-live="polite">请选择一种处理方式；任务会在后台安全等待。</p>
+    </div>
+  </dialog>
+  <dialog class="app-confirm-dialog" data-app-confirm aria-labelledby="app-confirm-title">
+    <div class="app-confirm-shell">
+      <div class="app-confirm-icon" aria-hidden="true">!</div>
+      <div class="app-confirm-copy"><h2 id="app-confirm-title" data-dialog-title>确认操作</h2><p data-dialog-message></p></div>
+      <div class="app-confirm-actions"><button class="secondary-button" data-dialog-cancel>取消</button><button class="primary-button" data-dialog-confirm>确定</button></div>
+    </div>
+  </dialog>
+  <dialog class="setting-help-dialog" id="program-feedback" aria-labelledby="program-feedback-title">
+    <form id="program-feedback-form">
+      <header><div><h2 id="program-feedback-title">提交程序建议</h2></div></header>
+      <div class="setting-help-content program-feedback-fields">
+        <fieldset>
+          <legend>建议类型</legend>
+          <label><input type="radio" name="kind" value="bug" required /> Bug 反馈</label>
+          <label><input type="radio" name="kind" value="feature" required /> 新功能建议</label>
+        </fieldset>
+        <label for="program-feedback-message">具体说明</label>
+        <textarea id="program-feedback-message" name="message" rows="5" required minlength="5" maxlength="2000"></textarea>
+        <p id="program-feedback-status" role="status" aria-live="polite">提交内容仅对 LUMINA 管理员可见。</p>
+      </div>
+      <footer><button class="secondary-button" type="button" id="close-program-feedback">取消</button><button class="primary-button" type="submit" id="submit-program-feedback">发送建议</button></footer>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "FluentCopy",
+  "version": "1.0.3",
+  "identifier": "com.fluentcopy.desktop",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build && npm run native:build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "panel",
+        "title": "FluentCopy Control Panel",
+        "url": "index.html",
+        "width": 1040,
+        "height": 720,
+        "minWidth": 880,
+        "minHeight": 620,
+        "resizable": true,
+        "decorations": false,
+        "transparent": true,
+        "shadow": true,
+        "alwaysOnTop": false,
+        "center": true,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "windows": {
+      "nsis": {
+        "installerHooks": "installer-hooks.nsh"
+      }
+    },
+    "resources": {
+      "resources/fluent-injector.exe": "resources/fluent-injector.exe",
+      "resources/fluent_hook.dll": "resources/fluent_hook.dll",
+      "resources/component-manifest.json": "resources/component-manifest.json",
+      "../../README.md": "README.md",
+      "../../CHANGELOG.md": "CHANGELOG.md",
+      "../../LICENSE": "LICENSE",
+      "../../THIRD-PARTY-NOTICES.md": "THIRD-PARTY-NOTICES.md"
+    },
+    "icon": [
+      "icons/icon.png",
+      "icons/icon.ico",
+      "icons/icon.icns"
+    ]
+  }
+}

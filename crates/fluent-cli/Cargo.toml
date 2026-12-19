@@ -1,0 +1,16 @@
+[package]
+name = "fluent-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "fluentcopy"
+path = "src/main.rs"
+
+[dependencies]
+fluent-core.workspace = true
+anyhow.workspace = true
+clap = { version = "4", features = ["derive"] }
+

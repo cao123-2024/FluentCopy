@@ -1,0 +1,29 @@
+#app-updates {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--accent) 5%, var(--glass));
+}
+#app-updates .update-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+#app-updates .update-copy { flex: 1 1 220px; min-width: 0; }
+#app-updates h3 { margin: 0; font-weight: 600; line-height: 1.5; font-size: 15px; }
+#app-updates p { margin: 6px 0 0; line-height: 1.55; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+#app-updates #update-status { margin-top: 2px; font-size: 13px; color: var(--text); }
+#app-updates .update-modes { min-width: 0; margin: 14px 0 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 8px; }
+#app-updates legend { margin-bottom: 7px; padding: 0; font-size: 12px; color: var(--muted); }
+#app-updates label { border: 1px solid var(--line); border-radius: 9px; padding: 10px; display: flex; gap: 8px; align-items: start; font-size: 13px; cursor: pointer; }
+#app-updates label:has(:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+#app-updates label:has(:focus-visible) { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+#app-updates label:has(:disabled) { color: var(--muted); cursor: default; }
+#app-updates input { flex: none; margin: 3px 0 0; accent-color: var(--accent); }
+#app-updates small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+#app-updates .update-reminders { margin-top: 10px; gap: 8px; }
+#update-notice { position: fixed; z-index: 90; right: 20px; bottom: 18px; max-width: calc(100% - 40px); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--glass-strong); backdrop-filter: blur(22px); box-shadow: var(--shadow-xl); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text); }
+#update-notice span { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+#app-updates progress { display: block; margin-top: 9px; width: 100%; height: 5px; accent-color: var(--accent); }
+#app-updates #update-storage { color: var(--warning); }
+.nav-item.has-update::after {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; margin-inline-start: auto;
+  background: var(--accent-ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}

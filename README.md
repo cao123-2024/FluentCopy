@@ -7,6 +7,22 @@
 **官网与下载：** https://luminayun.cn/fluentcopy/  
 **GitHub Releases：** https://github.com/cao123-2024/FluentCopy/releases
 
+## 从源码构建
+
+> 当前版本：`1.0.3`（开发版）。已发布的安装包仍以 [Releases](https://github.com/cao123-2024/FluentCopy/releases) 为准。新版可以直接把项目拖入控制面板，或在概览选择“新建传输”。普通复制和移动无需另装 FastCopy。资源管理器自动接管的状态请在安全诊断中单独核对。
+
+在 Windows x64 上准备 Rust MSVC 工具链、Visual Studio C++ 桌面开发工具、Windows SDK、Node.js 22.18+、PowerShell 7 和 WebView2。在仓库根目录运行以下命令。
+
+```powershell
+npm ci --prefix fluent-app
+npm run release:build --prefix fluent-app
+```
+
+安装版、便携包和 SHA-256 清单位于 `artifacts/v1.0.3/`。可先使用临时文件夹核对复制、移动及回滚。应用内升级只接受版本更高且附有 SHA-256 摘要的正式安装包。当前构建未做发布者签名。
+
+- [桌面应用](fluent-app/) · [传输核心](crates/fluent-core/) · [更新日志](CHANGELOG.md)
+- [MIT 许可](LICENSE) · [第三方组件说明](THIRD-PARTY-NOTICES.md)
+
 ## 功能亮点
 
 - **资源管理器里照常拖放**：快捷键、菜单和拖放沿用你的习惯，文件从资源管理器直接开始传输。

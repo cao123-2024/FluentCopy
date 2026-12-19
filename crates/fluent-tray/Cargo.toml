@@ -1,0 +1,23 @@
+[package]
+name = "fluent-tray"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "fluent-tray"
+path = "src/main.rs"
+
+[dependencies]
+fluent-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+log.workspace = true
+env_logger.workspace = true
+windows.workspace = true
+clap = { version = "4", features = ["derive"] }
+tray-icon = "0.18"
+tao = "0.30"
+image = { version = "0.25", default-features = false, features = ["png"] }

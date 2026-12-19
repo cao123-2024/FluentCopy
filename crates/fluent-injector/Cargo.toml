@@ -1,0 +1,18 @@
+[package]
+name = "fluent-injector"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "fluent-injector"
+path = "src/main.rs"
+
+[dependencies]
+fluent-core.workspace = true
+anyhow.workspace = true
+log.workspace = true
+env_logger.workspace = true
+windows.workspace = true
+clap = { version = "4", features = ["derive"] }

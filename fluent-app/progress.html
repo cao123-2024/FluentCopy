@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-glass-material="liquid" data-liquid-glass-experimental="enabled">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>文件传输</title>
+  <link rel="stylesheet" href="/src/styles/fluent.css" />
+</head>
+<body class="progress-body" data-status="idle">
+  <div class="progress-window" id="progress-window">
+    <header class="titlebar compact" id="progress-titlebar" data-tauri-drag-region>
+      <div class="titlebar-brand" data-tauri-drag-region>
+        <svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M3 5h5l2 2h5v8H3V5Z" fill="currentColor" opacity=".18" /><path d="M3 5h5l2 2h5v8H3V5Z" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
+        <span data-tauri-drag-region>文件传输</span>
+      </div>
+      <div class="titlebar-buttons">
+        <button class="titlebar-btn" id="btn-min" aria-label="最小化"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8.5h10" fill="none" stroke="currentColor" stroke-width="1" /></svg></button>
+        <button class="titlebar-btn close" id="btn-close" aria-label="隐藏浮窗"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" fill="none" stroke="currentColor" stroke-width="1" /></svg></button>
+      </div>
+    </header>
+
+    <main class="progress-main" id="progress-main">
+      <div class="progress-content" id="progress-content">
+      <section class="progress-heading" aria-live="polite">
+        <div class="progress-action-icon" id="operation-icon" data-kind="multi" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <path id="operation-file-outline" d="M6 3.5h8l4 4v13H6v-17Zm8 0v4h4"/>
+              <g id="operation-kind-multi"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 5h-9a2 2 0 0 0-2 2v9"/></g>
+              <g id="operation-kind-folder"><path d="M3.5 6.5h6l2 2h9v10h-17v-12Z" fill="currentColor" fill-opacity=".13"/></g>
+              <g id="operation-kind-file"><use href="#operation-file-outline"/></g>
+              <g id="operation-kind-image"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="8.5" cy="9" r="1.4"/><path d="m4 17 4.1-3.5 3 2.5 3.8-4 5.1 4.7"/></g>
+              <g id="operation-kind-video"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor" stroke="none"/></g>
+              <g id="operation-kind-audio"><path d="M9.5 16.5V6.3l9-2.2v10.2M9.5 9.5l9-2.2"/><ellipse cx="7" cy="16.7" rx="2.5" ry="1.9"/><ellipse cx="16" cy="14.5" rx="2.5" ry="1.9"/></g>
+              <g id="operation-kind-pdf"><use href="#operation-file-outline"/><path d="M8.5 16.8c2.3-.9 3.2-4.1 3-6-.4 1.9.6 4.8 3.7 5.4-2-.7-5.2-.4-6.7.6Z" stroke-width="1.1"/></g>
+              <g id="operation-kind-document"><use href="#operation-file-outline"/><path d="M9 11h6m-6 3h6m-6 3h4"/></g>
+              <g id="operation-kind-spreadsheet"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 9.5h16M4 14h16M10 9.5v9"/></g>
+              <g id="operation-kind-slides"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M12 16v4m-3 0h6m-7-7 3-3 2 1.5 3-3"/></g>
+              <g id="operation-kind-archive"><rect x="6" y="4" width="12" height="16" rx="1.5"/><path d="M11 5.5h2M11 8h2m-2 2.5h2m-2.5 4h3v3h-3z"/></g>
+              <g id="operation-kind-program"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 9h16m-12 3 2 2-2 2m4.5 0H16"/></g>
+              <g id="operation-kind-code"><use href="#operation-file-outline"/><path d="m10.4 12-1.7 2 1.7 2m3.2-4 1.7 2-1.7 2" stroke-width="1.32"/></g>
+            </defs>
+            <use href="#operation-kind-multi"/>
+          </svg>
+        </div>
+        <div class="progress-heading-copy">
+          <span class="progress-status" id="task-status">等待任务</span>
+          <h1 id="task-title">等待文件操作</h1>
+          <p class="progress-item" id="progress-item" hidden>
+            <span id="progress-item-label"></span><bdi id="progress-item-name" dir="auto"></bdi>
+          </p>
+        </div>
+        <strong class="progress-percent" id="progress-percent">—</strong>
+      </section>
+
+      <div class="progress-meter" id="progress-meter" role="progressbar" aria-label="传输进度" aria-valuemin="0" aria-valuemax="100"><i id="progress-meter-fill"></i></div>
+
+      <section class="speed-chart-card" id="speed-chart" aria-label="最近传输速度曲线">
+        <div class="speed-chart-head">
+          <div><span id="speed-label">实时传输速度</span><strong id="speed-current">0 B/s</strong></div>
+          <span class="speed-delta" id="speed-delta">较上一秒 —</span>
+        </div>
+        <svg class="speed-chart" viewBox="0 0 600 118" preserveAspectRatio="none" role="img" aria-label="最近 60 秒传输速度">
+          <path class="speed-chart-grid" d="M0 29.5H600M0 59H600M0 88.5H600" />
+          <path class="speed-chart-area" id="speed-chart-area" d="M0 118H600V118Z" />
+          <path class="speed-chart-line" id="speed-chart-line" d="M0 118H600" />
+        </svg>
+        <div class="speed-chart-scale"><span id="speed-window-label">最近 60 秒</span><span id="speed-peak">峰值 0 B/s</span></div>
+      </section>
+
+      <section class="progress-facts" aria-label="传输摘要">
+        <div><span>大小</span><strong id="total-size">—</strong></div>
+        <div><span>速度</span><strong id="transfer-speed">等待采样</strong></div>
+        <div><span>剩余</span><strong id="eta">正在估算</strong></div>
+        <div><span>用时</span><strong id="elapsed">00:00</strong></div>
+      </section>
+
+      <details class="progress-details" id="progress-details">
+        <summary>
+          <span><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>详细信息</span>
+          <svg class="details-chevron" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </summary>
+        <div class="progress-details-body">
+          <div class="progress-detail-grid">
+            <div><span>执行引擎</span><strong id="task-engine">等待任务</strong></div>
+            <div><span>执行阶段</span><strong id="transfer-mode">等待接管</strong></div>
+            <div><span>文件 / 项目</span><strong id="file-count">0</strong></div>
+            <div><span>文件处理率</span><strong id="file-rate">正在采样</strong></div>
+            <div><span>撤销状态</span><strong id="undo-state">等待任务完成</strong></div>
+            <div><span>安全状态</span><strong id="transfer-safety">安全待命</strong></div>
+            <div class="detail-path"><span>状态说明</span><code id="stage-detail">窗口已预热，任务到达后立即显示</code></div>
+            <div class="detail-path"><span>源项目</span><code id="task-source">—</code></div>
+            <div class="detail-path"><span>目标目录</span><code id="task-target">—</code></div>
+          </div>
+          <div class="progress-disk-activity" id="progress-disk-activity">磁盘活动率采样中</div>
+          <div class="progress-disk-strip" id="progress-disk-strip" aria-label="实时磁盘容量"></div>
+          <div class="progress-secondary-actions" aria-label="更多任务操作">
+            <button class="secondary-button subtle" id="open-panel">控制面板</button>
+            <button class="secondary-button" id="btn-open-target" disabled>打开目标位置</button>
+            <button class="danger-button" id="btn-cancel" hidden disabled>停止并回滚</button>
+          </div>
+        </div>
+      </details>
+
+      <div class="progress-error" id="task-error" role="alert" hidden></div>
+      <div class="completion-countdown" id="completion-countdown" role="status" aria-live="polite" hidden><span id="completion-countdown-text">传输完成，等待你的确认</span><button class="secondary-button" id="keep-progress-visible">保持显示</button></div>
+
+      </div>
+    </main>
+    <footer class="progress-actions" id="progress-actions" hidden>
+      <button class="primary-button" id="btn-confirm" hidden>完成</button>
+    </footer>
+  </div>
+  <dialog class="app-confirm-dialog" data-app-confirm aria-labelledby="progress-confirm-title">
+    <div class="app-confirm-shell">
+      <div class="app-confirm-icon" aria-hidden="true">!</div>
+      <div class="app-confirm-copy"><h2 id="progress-confirm-title" data-dialog-title>确认操作</h2><p data-dialog-message></p></div>
+      <div class="app-confirm-actions"><button class="secondary-button" data-dialog-cancel>取消</button><button class="primary-button" data-dialog-confirm>确定</button></div>
+    </div>
+  </dialog>
+  <script type="module" src="/src/progress.ts"></script>
+</body>
+</html>

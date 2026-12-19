@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>FluentCopy isolated UI test</title><link rel="stylesheet" href="/src/styles/fluent.css"></head><body>
+<script type="module">
+// Development-only harness. Vite's release inputs are index.html/progress.html;
+// these mocks are never imported by either production entry point.
+import { mockIPC, mockWindows } from "@tauri-apps/api/mocks";
+import { emit } from "@tauri-apps/api/event";
+const progress = new URL(location.href).searchParams.get("window") === "progress";
+const markup = new DOMParser().parseFromString(await (await fetch(progress ? "/progress.html" : "/index.html")).text(), "text/html");
+markup.querySelectorAll("script").forEach(script => script.remove());
+document.body.className = markup.body.className;
+document.body.innerHTML = markup.body.innerHTML;
+const config = {
+  app_enabled: true, engine_mode: "fastcopy", performance_profile: "balanced", conflict_policy: "auto",
+  intercept_copy_enabled: true, intercept_move_enabled: true, explorer_paste_enabled: true, explorer_shell_hook_enabled: true,
+  destination_preflight_enabled: true, shell_refresh_enabled: true, exact_progress_enabled: false,
+  autostart: true, start_minimized: true, close_to_tray: true, show_progress_window: true,
+  progress_completion_policy: "keep_visible", progress_window_min_bytes: 1048576, progress_window_grace_ms: 180, progress_completion_delay_seconds: 5,
+  show_speed_graph: true, show_eta: true, show_speed_delta: false, show_file_rate: true, show_current_item: true,
+  remember_progress_details: false, cancel_confirmation: true, safe_undo_enabled: true, undo_retention_days: 30, undo_history_limit: 1000, progress_graph_window_seconds: 60,
+  theme_mode: "dark", accent_color: "#0078D4", glass_material: "liquid_frosted", glass_frost_percent: 34, glass_opacity_percent: 100,
+  transfer_appearance: { material: "liquid_frosted", frost_percent: 34, opacity_percent: 100 },
+  liquid_glass_experimental: true, jelly_interactions_enabled: true, jelly_elasticity_percent: 72, jelly_stretch_percent: 60,
+  fastcopy_options: { bufsize: 0, verify: false, disk_mode: "auto", speed_mode: "full", low_io: false, acl: false, stream: true, reparse: true },
+  path_rules: { blacklist: [], whitelist: [], small_file_threshold: 0 },
+};
+const audit = window.__audit = { config, calls: [], errors: [], rejectNextVisualSave: false, task: null };
+window.addEventListener("error", e => audit.errors.push(e.message));
+window.addEventListener("unhandledrejection", e => audit.errors.push(String(e.reason)));
+mockWindows(progress ? "progress" : "panel");
+mockIPC(async (command, args) => {
+  audit.calls.push({ command, args: structuredClone(args) });
+  if (command === "get_config") return structuredClone(config);
+  if (command === "get_runtime_status") return { service_ready: true, app_enabled: config.app_enabled, engine_mode: config.engine_mode, fastcopy_available: true, fastcopy_path: "UI TEST ONLY", explorer_shell_hook_enabled: config.explorer_shell_hook_enabled, explorer_shell_hook_ready: config.app_enabled && config.engine_mode === "fastcopy" && config.explorer_shell_hook_enabled, explorer_paste_ready: true, explorer_shell_hook_error: null, startup_warning: null, active_tasks: 0, detail: "隔离界面测试，不代表 Explorer 接管成功", running_version: "UI TEST", running_executable: "UI TEST ONLY", process_elevated: false };
+  if (["list_tasks", "list_operation_history", "list_recovery_items", "list_conflict_requests", "list_recycle_bin_items", "get_disk_usage"].includes(command)) return [];
+  if (command === "get_latest_task") return audit.task;
+  if (command === "get_disk_activity") return 0;
+  if (command === "get_app_info") return { version: "UI TEST", developer_name: "cao12", developer_email: "cao123_2024@qq.com", changelog: [] };
+  if (command === "save_visual_preferences") {
+    if (audit.rejectNextVisualSave) { audit.rejectNextVisualSave = false; throw new Error("SIMULATED DISK WRITE FAILURE"); }
+    config.glass_opacity_percent = args.panelOpacityPercent;
+    config.transfer_appearance = args.transferAppearance;
+    config.jelly_stretch_percent = args.jellyStretchPercent;
+  } else if (command === "save_appearance") {
+    for (const [key,value] of Object.entries(args)) config[key.replace(/[A-Z]/g, c => "_" + c.toLowerCase())] = value;
+  } else if (command === "set_engine_mode") {
+    config.engine_mode = args.mode;
+    config.app_enabled = true;
+    config.explorer_shell_hook_enabled = args.mode === "fastcopy";
+  } else if (command === "set_master_enabled") config.app_enabled = args.enabled;
+  else if (command.startsWith("plugin:window|")) return command.endsWith("is_visible") || command.endsWith("is_focused");
+  else throw new Error(`Unmocked command: ${command}`);
+  queueMicrotask(() => emit("config-changed", null));
+  return null;
+}, { shouldMockEvents: true });
+await import(progress ? "/src/progress.ts" : "/src/main.ts");
+</script></body></html>
